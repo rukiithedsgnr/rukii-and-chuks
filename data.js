@@ -3,7 +3,10 @@
 // Wedding date and time for the countdown, e.g. '2027-04-24T14:00:00+01:00'. Leave '' to show [00].
 const WEDDING_DATE = '';
 
-// Landscape photo under the countdown, e.g. 'photos/frame.jpg'. Leave '' to show the empty frame.
+// Save the Date — three photos shown in black and white, e.g. ['photos/std1.jpg', 'photos/std2.jpg', 'photos/std3.jpg']
+const SAVE_THE_DATE_PHOTOS = ['', '', ''];
+
+// Landscape photo under the Save the Date, e.g. 'photos/frame.jpg'. Leave '' to show the empty frame.
 const FRAME_PHOTO = '';
 
 // Shared photo album (Google Photos, iCloud, Google Drive…). Paste the share link between the quotes.

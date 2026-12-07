@@ -29,6 +29,13 @@ function tickCountdown() {
 }
 tickCountdown(); setInterval(tickCountdown, 30000);
 
+// Save the Date photos (black and white)
+if ($('stdPhotos')) {
+  $('stdPhotos').innerHTML = SAVE_THE_DATE_PHOTOS.map((src, i) => `<div style="aspect-ratio:1 / 1;background:#F6D6D6;display:flex;align-items:center;justify-content:center;overflow:hidden">${src
+    ? `<img src="${esc(src)}" alt="Rukii and Chuks, photo ${i + 1}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)">`
+    : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">[Photo ${i + 1}]</span>`}</div>`).join('');
+}
+
 // Featured landscape photo
 if (FRAME_PHOTO && $('framePhoto')) $('framePhoto').innerHTML = `<img src="${esc(FRAME_PHOTO)}" alt="Rukii and Chuks" style="width:100%;height:100%;object-fit:cover;display:block">`;
 
@@ -37,11 +44,11 @@ if (ALBUM_URL && $('albumLink')) { $('albumLink').href = ALBUM_URL; $('albumLink
 
 // RSVP
 if ($('replyList')) {
-  const pill = 'min-height:44px;padding:12px 22px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:1px solid #F5F5DA;';
+  const pill = 'min-height:44px;padding:12px 22px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:1px solid #FFFFFF;';
   let reply = 'yes';
   const renderReplies = () => {
     $('replyList').innerHTML = [['yes', 'Joyfully accepts'], ['no', 'Regretfully declines']].map(([id, l]) =>
-      `<button type="button" data-r="${id}" aria-pressed="${reply === id}" style="${pill}${reply === id ? 'background:#F5F5DA;color:#4A1521;' : 'background:transparent;color:#FBF6EC;'}">${l}</button>`).join('');
+      `<button type="button" data-r="${id}" aria-pressed="${reply === id}" style="${pill}${reply === id ? 'background:#FCEEEE;color:#4A1521;' : 'background:transparent;color:#FFFFFF;'}">${l}</button>`).join('');
     $('replyList').querySelectorAll('button').forEach((b) => b.onclick = () => { reply = b.dataset.r; renderReplies(); });
   };
   renderReplies();
@@ -59,10 +66,10 @@ if ($('quizList')) {
       const pick = guesses[i];
       const right = pick && pick === q.answer;
       if (right) score++;
-      const st = (s) => qbtn + (pick === s ? 'background:#6E1F2E;color:#FBF6EC;' : 'background:transparent;color:#6E1F2E;');
+      const st = (s) => qbtn + (pick === s ? 'background:#6E1F2E;color:#FFFFFF;' : 'background:transparent;color:#6E1F2E;');
       const who = q.answer === 'A' ? 'Rukii' : 'Chuks';
       const verdict = !pick ? '' : `<p style="margin:0;flex-basis:100%;font-size:14px;color:#8A3A48">${right ? 'You got it! It\'s ' + who + '.' : 'Not quite — it\'s ' + who + '.'}${q.story ? ' ' + esc(q.story) : ''}</p>`;
-      return `<div style="border:1px solid #EBD3CC;background:#FFFDF8;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
+      return `<div style="border:1px solid #F0D2D4;background:#FFFFFF;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
 <p style="margin:0;flex:1 1 260px;${SERIF}font-size:26px;line-height:1.2">${esc(q.text)}</p>
 <div style="display:flex;gap:8px"><button type="button" data-q="${i}" data-s="A" style="${st('A')}">Rukii</button><button type="button" data-q="${i}" data-s="B" style="${st('B')}">Chuks</button></div>${verdict}</div>`;
     }).join('');
@@ -75,7 +82,7 @@ if ($('quizList')) {
 // Supporting cast
 if ($('partyList')) {
   $('partyList').innerHTML = PARTY.map(([n, r]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
-<div role="img" aria-label="${esc(n)}" style="width:100%;max-width:200px;aspect-ratio:1;border-radius:50%;background:#FBE8E6;border:2px solid #FBF6EC;box-shadow:0 0 0 1px #C98A8F"></div>
+<div role="img" aria-label="${esc(n)}" style="width:100%;max-width:200px;aspect-ratio:1;border-radius:50%;background:#FBE8E6;border:2px solid #FFFFFF;box-shadow:0 0 0 1px #C98A8F"></div>
 <p style="margin:0;${SERIF}font-size:26px;color:#4A1521">${esc(n)}</p>
 <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">${esc(r)}</p></div>`).join('');
 }
@@ -90,7 +97,7 @@ if ($('galleryList')) {
       : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#F6D6D6">[Photo]</span>`;
     return `<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
 <div style="aspect-ratio:${i % 3 === 0 ? '3 / 4' : '1'};background:${tiles[i % 3]};display:flex;align-items:center;justify-content:center;overflow:hidden">${inner}</div>
-<figcaption style="${SERIF}font-size:22px;font-style:italic;color:#FBF6EC">${esc(cap)}</figcaption></figure>`;
+<figcaption style="${SERIF}font-size:22px;font-style:italic;color:#FFFFFF">${esc(cap)}</figcaption></figure>`;
   }).join('');
   if ($('lightbox')) {
     const open = (src, cap) => { $('lbImg').src = src; $('lbImg').alt = cap; $('lbCap').textContent = cap; $('lightbox').hidden = false; $('lbClose').focus(); };
@@ -104,7 +111,7 @@ if ($('galleryList')) {
 
 // Notes in the margins
 if ($('wishesList')) {
-  $('wishesList').innerHTML = WISHES.map(([t, f]) => `<figure style="margin:0;background:#FFFDF8;padding:28px;display:flex;flex-direction:column;gap:12px">
+  $('wishesList').innerHTML = WISHES.map(([t, f]) => `<figure style="margin:0;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:12px">
 <blockquote style="margin:0;${SERIF}font-size:24px;font-style:italic;line-height:1.3;color:#4A1521">“${esc(t)}”</blockquote>
 <figcaption style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7A2C3A">— ${esc(f)}</figcaption></figure>`).join('');
 }
@@ -117,15 +124,15 @@ if ($('giftsList')) {
     $('giftsList').innerHTML = GIFTS.map((g, i) => {
       const done = !!claimed[i];
       const tag = g.group ? 'Group gift' : (done ? 'Reserved' : 'Available');
-      const bar = g.group ? `<div style="display:flex;flex-direction:column;gap:6px"><div style="height:6px;background:#F3E6DC"><div style="height:6px;background:#9C2F45;width:${done ? 15 : 0}%"></div></div><p style="margin:0;font-size:13px;color:#5E3038">${done ? 'Thank you for chipping in' : 'Be the first to chip in'}</p></div>` : '';
+      const bar = g.group ? `<div style="display:flex;flex-direction:column;gap:6px"><div style="height:6px;background:#F6DDDD"><div style="height:6px;background:#9C2F45;width:${done ? 15 : 0}%"></div></div><p style="margin:0;font-size:13px;color:#5E3038">${done ? 'Thank you for chipping in' : 'Be the first to chip in'}</p></div>` : '';
       const label = done ? (g.group ? 'Thank you ♡' : 'Reserved — thank you') : (g.group ? 'Chip in' : 'I\'ll get this');
       const pic = g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">` : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#8A3A48">[Product photo]</span>`;
-      return `<article style="background:#FFFDF8;border:1px solid #EBD3CC;display:flex;flex-direction:column">
+      return `<article style="background:#FFFFFF;border:1px solid #F0D2D4;display:flex;flex-direction:column">
 <div style="aspect-ratio:4 / 3;background:#FBE8E6;display:flex;align-items:center;justify-content:center;overflow:hidden">${pic}</div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:10px;flex-grow:1">
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;${SERIF}font-weight:400;font-size:28px;line-height:1.1;color:#4A1521">${esc(g.name)}</h3><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A3A48;white-space:nowrap">${tag}</span></div>
 <p style="margin:0;${SERIF}font-size:26px;color:#9C2F45">${esc(g.price)}</p>${bar}
-<button type="button" data-g="${i}" style="${gbtn}${done ? 'background:transparent;color:#6E1F2E;' : 'background:#6E1F2E;color:#FBF6EC;'}">${label}</button></div></article>`;
+<button type="button" data-g="${i}" style="${gbtn}${done ? 'background:transparent;color:#6E1F2E;' : 'background:#6E1F2E;color:#FFFFFF;'}">${label}</button></div></article>`;
     }).join('');
     $('giftsList').querySelectorAll('button').forEach((b) => b.onclick = () => { claimed[b.dataset.g] = !claimed[b.dataset.g]; renderGifts(); });
   };
