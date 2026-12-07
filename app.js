@@ -36,9 +36,6 @@ if ($('stdPhotos')) {
     : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">[Photo ${i + 1}]</span>`}</div>`).join('');
 }
 
-// Featured landscape photo
-if (FRAME_PHOTO && $('framePhoto')) $('framePhoto').innerHTML = `<img src="${esc(FRAME_PHOTO)}" alt="Rukii and Chuks" style="width:100%;height:100%;object-fit:cover;display:block">`;
-
 // Shared album
 if (ALBUM_URL && $('albumLink')) { $('albumLink').href = ALBUM_URL; $('albumLink').hidden = false; }
 
