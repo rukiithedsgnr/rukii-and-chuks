@@ -27,8 +27,8 @@ const PARTY = [
 // Photos — [caption, file]. Put photos in the "photos" folder, e.g. ['Where it began', 'photos/01.jpg'].
 // The first 4 also appear on the home page.
 const GALLERY = [
-  ['[Where it began]', ''], ['[Our first trip]', ''], ['[The proposal]', ''], ['[Family meets family]', ''],
-  ['[Sunday best]', ''], ['Just us', 'photos/just-us.jpg'], ['[The yes]', ''], ['[Forever starts here]', ''],
+  ['Just us', 'photos/just-us.jpg'], ['[Where it began]', ''], ['[The proposal]', ''], ['[Sunday best]', ''],
+  ['[The yes]', ''], ['[Forever starts here]', ''],
   ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', '']
 ];
 
