@@ -28,7 +28,7 @@ const PARTY = [
 // The first 4 also appear on the home page.
 const GALLERY = [
   ['[Where it began]', ''], ['[Our first trip]', ''], ['[The proposal]', ''], ['[Family meets family]', ''],
-  ['[Sunday best]', ''], ['[Just us]', ''], ['[The yes]', ''], ['[Forever starts here]', ''],
+  ['[Sunday best]', ''], ['Just us', 'photos/just-us.jpg'], ['[The yes]', ''], ['[Forever starts here]', ''],
   ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', '']
 ];
 
