@@ -29,6 +29,9 @@ function tickCountdown() {
 }
 tickCountdown(); setInterval(tickCountdown, 30000);
 
+// Featured landscape photo
+if (FRAME_PHOTO && $('framePhoto')) $('framePhoto').innerHTML = `<img src="${esc(FRAME_PHOTO)}" alt="Rukii and Chuks" style="width:100%;height:100%;object-fit:cover;display:block">`;
+
 // Shared album
 if (ALBUM_URL && $('albumLink')) { $('albumLink').href = ALBUM_URL; $('albumLink').hidden = false; }
 
