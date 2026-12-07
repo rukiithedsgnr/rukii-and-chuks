@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FBF6EC}
+a{color:#6E1F2E}a:hover{color:#9C2F45}
+input,select,textarea,button{font-family:'DM Sans',sans-serif}
+[hidden]{display:none!important}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:flex;width:max-content;animation:tick 40s linear infinite}
+@media (prefers-reduced-motion: reduce){.tick{animation:none}html{scroll-behavior:auto}}
+@media (max-width: 900px){
+  div[style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  div[style*="repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width: 600px){
+  section{padding-top:72px!important;padding-bottom:72px!important}
+  h2{font-size:42px!important}
+  article[style*="padding: 56px"]{padding:32px!important}
+  div[style*="border-left: 1px solid"]{border-left:0!important;padding-left:0!important}
+  div[style*="repeat(3"],div[style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
+  #storyYears{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #tocList span[style*="width: 84px"]{width:64px!important}
+  header nav{gap:6px 16px!important}
+}
+#lightbox{position:fixed;inset:0;background:rgba(40,10,16,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;z-index:50}
+#lightbox img{max-width:100%;max-height:80vh;object-fit:contain}
