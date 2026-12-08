@@ -288,3 +288,57 @@ if ($('qaList')) {
   const w = document.getElementById('welcome');
   if (w) new MutationObserver(fit).observe(w, { attributes: true, attributeFilter: ['hidden'] });
 })();
+
+
+// ---------- Motion: things drift, slide and type into view as guests scroll ----------
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  // Welcome note: photos slide in from each side
+  document.querySelectorAll('#notePhotos figure').forEach((f, i) => f.classList.add(i % 2 ? 'slideR' : 'slideL'));
+
+  // Heading types itself out, letter by letter
+  document.querySelectorAll('.typeMe').forEach((el) => {
+    const text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.innerHTML = '<span aria-hidden="true">' + [...text].map((ch, i) =>
+      `<span class="ch" style="transition-delay:${i * 45}ms">${ch === ' ' ? ' ' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('') + '</span>';
+    el.classList.add('typed');
+    el.dataset.after = text.length * 45;
+  });
+
+  // Letter paragraphs appear word by word, after the heading has typed
+  const note = document.getElementById('welcomeNote');
+  if (note) {
+    const typed = note.querySelector('.typeMe');
+    let start = typed ? Number(typed.dataset.after) + 200 : 0;
+    note.querySelectorAll('h2 ~ p').forEach((p) => {
+      const words = p.textContent.split(/(\s+)/);
+      let n = 0;
+      p.innerHTML = words.map((w) => /^\s+$/.test(w) ? w : `<span class="wd" style="transition-delay:${start + (n++) * 35}ms">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('');
+      p.classList.add('words');
+      start += n * 35 + 150;
+    });
+  }
+
+  // Everything else rises gently into view, a little staggered
+  const groups = [
+    'section h2:not(.typeMe)', 'section > div > p:first-child', '#top h1', '#top p', '#top a',
+    '#tocList li', '#events article', '#numbersList > div', '#galleryList figure', '#quizList > div',
+    '#wishesList figure', '#giftsList article', '#attire div[style*="height: 180px"]', '#travel h3',
+    '#storyChapters article', '#qaList article', '#gifts a', '#rsvpForm', '#songs > div > div'
+  ];
+  const seen = new Set();
+  groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => {
+    if (seen.has(el) || el.closest('#welcome') || el.closest('#welcomeNote') || el.closest('.words') || el.dataset.fit !== undefined) return;
+    seen.add(el);
+    el.classList.add('rv');
+    el.style.transitionDelay = Math.min(i % 6, 5) * 90 + 'ms';
+  }));
+
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .slideL, .slideR, .typed, .words').forEach((el) => io.observe(el));
+})();
