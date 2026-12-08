@@ -77,9 +77,9 @@ const WISHES = [
 // ===== Wish list (wishlist.html) =====
 // How guests pay for a gift. Shown when they tap "I'll get this".
 const PAYMENT = {
-  bank: '[Bank name]',
-  accountName: '[Account name]',
-  accountNumber: '[Account number]',
+  bank: 'PocketApp',
+  accountName: 'PIGGYVEST/BLESSING OGHENERUKEVWE BUBU',
+  accountNumber: '9315044460',
   whatsapp: '' // number guests send their payment receipt to, with country code, e.g. '2348012345678'
 };
 
