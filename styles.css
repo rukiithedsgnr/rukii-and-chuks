@@ -76,3 +76,10 @@ html.turning body{opacity:0}
 .vnSmall .vnIcon{border-left-width:10px;border-top-width:6px;border-bottom-width:6px;margin-left:0}
 .vnSmall.playing .vnIcon{width:10px;height:12px}
 @media (prefers-reduced-motion: reduce){.leaf{display:none}html.turning body{opacity:1}}
+/* ---------- Falling petals ---------- */
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:250}
+.petal{position:absolute;top:-40px;left:var(--x);width:var(--s);height:calc(var(--s) * 1.25);animation:petalFall var(--d) linear var(--delay) forwards;will-change:transform}
+.petal i{display:block;width:100%;height:100%;background:var(--c);border-radius:80% 10% 80% 10%;opacity:var(--o);box-shadow:inset -2px -3px 6px rgba(74,21,33,.18);animation:petalSway var(--sw) ease-in-out infinite alternate}
+@keyframes petalFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--drift),calc(100vh + 80px),0)}}
+@keyframes petalSway{from{transform:rotate(var(--r0)) rotateY(0deg) translateX(-14px)}to{transform:rotate(var(--r1)) rotateY(180deg) translateX(14px)}}
+@media (prefers-reduced-motion: reduce){.petals{display:none}}

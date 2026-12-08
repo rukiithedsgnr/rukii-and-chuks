@@ -447,3 +447,54 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+// ---------- Falling petals: burgundy, baby pink and blush, drifting gently down ----------
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const colours = ['#6E1F2E', '#8A2A3C', '#F4C2C9', '#F8D3D8', '#F6D6D6', '#EBA9B4', '#FFFFFF'];
+  const layer = document.createElement('div');
+  layer.className = 'petals'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const make = (opts = {}) => {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    const set = (k, v) => p.style.setProperty(k, v);
+    set('--x', rnd(-5, 100) + 'vw');
+    set('--s', rnd(9, 17) + 'px');
+    set('--c', colours[Math.floor(Math.random() * colours.length)]);
+    set('--o', rnd(0.55, 0.95).toFixed(2));
+    set('--d', (opts.fast ? rnd(5, 8) : rnd(11, 19)).toFixed(1) + 's');
+    set('--delay', (opts.delay || 0).toFixed(2) + 's');
+    set('--drift', rnd(-18, 18) + 'vw');
+    set('--sw', rnd(2.2, 4).toFixed(1) + 's');
+    set('--r0', rnd(-40, 20) + 'deg'); set('--r1', rnd(20, 80) + 'deg');
+    p.innerHTML = '<i></i>';
+    p.addEventListener('animationend', (e) => {
+      if (e.target !== p) return;
+      p.remove();
+      if (opts.ambient && ambientOn) make({ ambient: true });
+    });
+    layer.appendChild(p);
+  };
+  // a light, continuous fall
+  let ambientOn = false;
+  const startAmbient = () => {
+    if (ambientOn) return;
+    ambientOn = true;
+    const count = window.innerWidth < 600 ? 9 : 16;
+    for (let i = 0; i < count; i++) make({ ambient: true, delay: rnd(0, 14) });
+  };
+  // a fuller shower, for moments worth celebrating
+  window.petalShower = (n = 40) => { for (let i = 0; i < n; i++) make({ fast: true, delay: rnd(0, 2.5) }); };
+
+  const cover = document.getElementById('welcome');
+  if (cover && !cover.hidden && document.getElementById('openStory')) {
+    document.getElementById('openStory').addEventListener('click', () => setTimeout(() => { startAmbient(); window.petalShower(24); }, 500));
+  } else startAmbient();
+
+  // celebrate an RSVP
+  const done = document.getElementById('rsvpDone');
+  if (done) new MutationObserver(() => { if (!done.hidden) window.petalShower(60); }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+})();
