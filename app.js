@@ -266,11 +266,11 @@ if ($('qaList')) {
   const fit = () => els.forEach((el) => {
     const box = el.parentElement.getBoundingClientRect().width;
     if (!box) return;
-    const target = Math.min(box, window.innerWidth - 32) * 0.94;
+    const target = el.dataset.fit === 'edge' ? box * 0.985 : Math.min(box, window.innerWidth - 32) * 0.94;
     el.style.fontSize = '100px';
     const r = document.createRange(); r.selectNodeContents(el);
     const w = r.getBoundingClientRect().width;
-    if (w) el.style.fontSize = Math.min(240, Math.floor(100 * target / w)) + 'px';
+    if (w) el.style.fontSize = Math.min(el.dataset.fit === 'edge' ? 400 : 240, Math.floor(100 * target / w)) + 'px';
   });
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
