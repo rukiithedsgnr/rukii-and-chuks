@@ -12,6 +12,13 @@ const ALBUM_URL = '';
 // Background music (royalty-free). Leave '' to turn music off.
 const SONG = 'music/our-song.mp3';
 
+// Song requests go to the "Song Requests" Google Form (responses in its Google Sheet).
+const SONG_FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSfqVdaj68yYXNYhmQYj0l3Y2Aes4PGsrljJS5dcbX7cx7RSMg/formResponse',
+  name: 'entry.1928048113',
+  song: 'entry.114224093'
+};
+
 // Quiz — answer: 'A' = Rukii, 'B' = Chuks
 const QUIZ = [
   { text: 'Who said "I love you" first?', answer: 'B', story: '' },

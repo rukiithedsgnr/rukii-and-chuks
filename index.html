@@ -208,11 +208,12 @@
 
 <div id="songForm" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A3A48">Your name<input id="songName" type="text" autocomplete="name" style="background: transparent; border: 0; border-bottom: 1px solid #6E1F2E; font-size: 17px; padding: 10px 0; min-height: 44px; color: #4A1521"></label>
-<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A3A48">Song &amp; artist<input type="text" style="background: transparent; border: 0; border-bottom: 1px solid #6E1F2E; font-size: 17px; padding: 10px 0; min-height: 44px; color: #4A1521"></label>
+<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A3A48">Song &amp; artist<input id="songTitle" type="text" style="background: transparent; border: 0; border-bottom: 1px solid #6E1F2E; font-size: 17px; padding: 10px 0; min-height: 44px; color: #4A1521"></label>
 <button type="button" id="sendSong" style="background: #6E1F2E; color: #FFFFFF; border: 0; padding: 14px 28px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; cursor: pointer">Request</button>
 </div>
 
-<p id="songDone" hidden style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 26px; font-style: italic; color: #9C2F45">Added to the list — see you on the dance floor.</p>
+<div id="songDone" hidden style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 28px; font-style: italic; color: #4A1521">Added to the list — see you on the dance floor.</p><button id="songAgain" type="button" style="background: transparent; color: #6E1F2E; border: 1px solid #6E1F2E; padding: 12px 22px; min-height: 44px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Request another song</button></div>
+<p id="songError" hidden role="alert" style="margin: 0; font-size: 14px; color: #9C2F45"></p>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; background: #6E1F2E; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF">Share the moments</p>

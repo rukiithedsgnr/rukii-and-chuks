@@ -51,7 +51,26 @@ if ($('replyList')) {
   renderReplies();
   $('sendRsvp').onclick = () => { $('rsvpForm').hidden = true; $('rsvpDone').hidden = false; };
 }
-if ($('sendSong')) $('sendSong').onclick = () => { $('songForm').hidden = true; $('songDone').hidden = false; };
+// Song requests -> Google Form
+if ($('sendSong')) {
+  $('sendSong').onclick = async () => {
+    const song = $('songTitle').value.trim();
+    const name = $('songName').value.trim();
+    $('songError').hidden = true;
+    if (!song) { $('songError').textContent = 'Please add a song and artist.'; $('songError').hidden = false; $('songTitle').focus(); return; }
+    $('sendSong').disabled = true; $('sendSong').textContent = 'Sending…';
+    try {
+      const body = new URLSearchParams({ [SONG_FORM.name]: name, [SONG_FORM.song]: song });
+      await fetch(SONG_FORM.action, { method: 'POST', mode: 'no-cors', body });
+      $('songForm').hidden = true; $('songDone').hidden = false;
+      $('songTitle').value = '';
+    } catch (e) {
+      $('songError').textContent = 'That didn\'t send — please check your connection and try again.'; $('songError').hidden = false;
+    }
+    $('sendSong').disabled = false; $('sendSong').textContent = 'Request';
+  };
+  $('songAgain').onclick = () => { $('songDone').hidden = true; $('songForm').hidden = false; $('songTitle').focus(); };
+}
 
 // Quiz
 if ($('quizList')) {
