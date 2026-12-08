@@ -12,14 +12,30 @@ const ALBUM_URL = '';
 // Background music (royalty-free). Leave '' to turn music off.
 const SONG = 'music/our-song.mp3';
 
-const ACCOUNT_NUMBER = '[Account number]';
-
 // Quiz — answer: 'A' = Rukii, 'B' = Chuks
 const QUIZ = [
   { text: 'Who said "I love you" first?', answer: 'B', story: '' },
   { text: 'Who is always running late?', answer: 'A', story: '' },
   { text: 'Who cooks better?', answer: 'A', story: '' },
   { text: 'Who will cry first at the altar?', answer: 'B', story: 'He\'s a lover boy.' }
+];
+
+// ===== Our Story page (story.html) =====
+// Each chapter: year, title, text. Replace the [bracketed] parts with your own words.
+const STORY = [
+  { year: '2023', title: 'A birthday on X', text: 'Our first encounter was on X (Twitter), on Rukii\'s 22nd birthday. [What happened — who messaged first, what was said?]' },
+  { year: '2025', title: 'We finally met', text: '[Where and how you met in person for the first time, and what that day felt like.]' },
+  { year: '2026', title: 'The proposal', text: '[How Chuks proposed — the place, the moment, the yes.]' },
+  { year: '2027', title: 'A new chapter', text: 'And now, we\'re getting married. [A line about what comes next.]' }
+];
+
+// Questions answered by both of you. Fill in each answer.
+const QA = [
+  { q: 'What was your first impression of each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
+  { q: 'When did you know this was the one?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
+  { q: 'How did you make long distance work?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
+  { q: 'What\'s your favourite thing about each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
+  { q: 'What are you most looking forward to in marriage?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' }
 ];
 
 const PARTY = [
@@ -41,12 +57,22 @@ const WISHES = [
   ['[A wish or piece of advice from a guest.]', '[Guest name]']
 ];
 
-// Wish list — group: true lets several guests chip in. photo: 'photos/sofa.jpg' or ''.
+// ===== Wish list (wishlist.html) =====
+// How guests pay for a gift. Shown when they tap "I'll get this".
+const PAYMENT = {
+  bank: '[Bank name]',
+  accountName: '[Account name]',
+  accountNumber: '[Account number]',
+  whatsapp: '' // number guests send proof of payment to, with country code, e.g. '2348012345678'
+};
+
+// Each gift: name, price, photo ('photos/sofa.jpg' or ''), link (a store page to buy it, or '' to show bank details),
+// gifted: set to true only after you have confirmed the payment — it then shows as "Gifted".
 const GIFTS = [
-  { name: '[Sofa set]', price: '₦[price]', group: true, photo: '' },
-  { name: '[Refrigerator]', price: '₦[price]', photo: '' },
-  { name: '[Washing machine]', price: '₦[price]', photo: '' },
-  { name: '[Dining set]', price: 'Any amount', group: true, photo: '' },
-  { name: '[Cookware set]', price: '₦[price]', photo: '' },
-  { name: '[Bedding set]', price: '₦[price]', photo: '' }
+  { name: '[Sofa set]', price: '₦[price]', photo: '', link: '', gifted: false },
+  { name: '[Refrigerator]', price: '₦[price]', photo: '', link: '', gifted: false },
+  { name: '[Washing machine]', price: '₦[price]', photo: '', link: '', gifted: false },
+  { name: '[Dining set]', price: '₦[price]', photo: '', link: '', gifted: false },
+  { name: '[Cookware set]', price: '₦[price]', photo: '', link: '', gifted: false },
+  { name: '[Bedding set]', price: '₦[price]', photo: '', link: '', gifted: false }
 ];

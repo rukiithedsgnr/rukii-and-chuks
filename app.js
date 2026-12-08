@@ -113,36 +113,76 @@ if ($('wishesList')) {
 <figcaption style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7A2C3A">— ${esc(f)}</figcaption></figure>`).join('');
 }
 
-// Wish list
+// Wish list — a gift shows as Gifted only when you set gifted: true in data.js (after confirming payment)
+const payLines = () => `<div style="background:#FCEEEE;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
+<p style="margin:0;font-size:13px;color:#5E3038">${esc(PAYMENT.bank)} · ${esc(PAYMENT.accountName)}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><p style="margin:0;${SERIF}font-size:30px;letter-spacing:0.06em">${esc(PAYMENT.accountNumber)}</p>
+<button class="copyBtn" type="button" style="background:#6E1F2E;color:#FFFFFF;border:0;padding:10px 18px;min-height:44px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Copy</button></div></div>`;
+const proofHref = (item) => PAYMENT.whatsapp
+  ? `https://wa.me/${PAYMENT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Rukii & Chuks! I just sent a gift' + (item ? ' for the ' + item : '') + '. Here is my proof of payment:')}`
+  : 'index.html#rsvp';
+const proofLink = (item) => `<a href="${proofHref(item)}" ${PAYMENT.whatsapp ? 'target="_blank" rel="noopener"' : ''} style="align-self:flex-start;text-decoration:none;background:#6E1F2E;color:#FFFFFF;padding:14px 22px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">${PAYMENT.whatsapp ? 'Send proof on WhatsApp →' : 'Let us know in your RSVP →'}</a>`;
+const wireCopy = (root) => root.querySelectorAll('.copyBtn').forEach((b) => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(PAYMENT.accountNumber); } catch (e) {}
+  b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+});
 if ($('giftsList')) {
-  const gbtn = 'margin-top:auto;min-height:44px;padding:12px 18px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border:1px solid #6E1F2E;';
-  const claimed = {};
-  const renderGifts = () => {
-    $('giftsList').innerHTML = GIFTS.map((g, i) => {
-      const done = !!claimed[i];
-      const tag = g.group ? 'Group gift' : (done ? 'Reserved' : 'Available');
-      const bar = g.group ? `<div style="display:flex;flex-direction:column;gap:6px"><div style="height:6px;background:#F6DDDD"><div style="height:6px;background:#9C2F45;width:${done ? 15 : 0}%"></div></div><p style="margin:0;font-size:13px;color:#5E3038">${done ? 'Thank you for chipping in' : 'Be the first to chip in'}</p></div>` : '';
-      const label = done ? (g.group ? 'Thank you ♡' : 'Reserved — thank you') : (g.group ? 'Chip in' : 'I\'ll get this');
-      const pic = g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">` : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#8A3A48">[Product photo]</span>`;
-      return `<article style="background:#FFFFFF;border:1px solid #F0D2D4;display:flex;flex-direction:column">
+  const gbtn = 'margin-top:auto;min-height:44px;padding:12px 18px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #6E1F2E;';
+  $('giftsList').innerHTML = GIFTS.map((g, i) => {
+    const pic = g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block${g.gifted ? ';opacity:0.55' : ''}">` : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#8A3A48">[Product photo]</span>`;
+    const action = g.gifted
+      ? `<p style="${gbtn}margin-top:auto;display:flex;align-items:center;justify-content:center;background:transparent;color:#6E1F2E;margin-bottom:0">Gifted ♡ Thank you</p>`
+      : `<button type="button" data-g="${i}" style="${gbtn}cursor:pointer;background:#6E1F2E;color:#FFFFFF">I'll get this</button>`;
+    return `<article style="background:#FFFFFF;border:1px solid #F0D2D4;display:flex;flex-direction:column">
 <div style="aspect-ratio:4 / 3;background:#FBE8E6;display:flex;align-items:center;justify-content:center;overflow:hidden">${pic}</div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:10px;flex-grow:1">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;${SERIF}font-weight:400;font-size:28px;line-height:1.1;color:#4A1521">${esc(g.name)}</h3><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A3A48;white-space:nowrap">${tag}</span></div>
-<p style="margin:0;${SERIF}font-size:26px;color:#9C2F45">${esc(g.price)}</p>${bar}
-<button type="button" data-g="${i}" style="${gbtn}${done ? 'background:transparent;color:#6E1F2E;' : 'background:#6E1F2E;color:#FFFFFF;'}">${label}</button></div></article>`;
-    }).join('');
-    $('giftsList').querySelectorAll('button').forEach((b) => b.onclick = () => { claimed[b.dataset.g] = !claimed[b.dataset.g]; renderGifts(); });
-  };
-  renderGifts();
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;${SERIF}font-weight:400;font-size:28px;line-height:1.1;color:#4A1521">${esc(g.name)}</h3><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A3A48;white-space:nowrap">${g.gifted ? 'Gifted' : 'Available'}</span></div>
+<p style="margin:0;${SERIF}font-size:26px;color:#9C2F45">${esc(g.price)}</p>
+${action}</div></article>`;
+  }).join('');
+  const modal = $('giftModal');
+  const close = () => { modal.hidden = true; };
+  $('giftsList').querySelectorAll('button[data-g]').forEach((b) => b.onclick = () => {
+    const g = GIFTS[b.dataset.g];
+    $('gmTitle').textContent = g.name;
+    $('gmPrice').textContent = g.price;
+    $('gmBody').innerHTML = g.link
+      ? `<p style="margin:0;font-size:15px;color:#5E3038">Buy it directly from the store, or send the amount to us and we'll get it.</p>
+<a href="${esc(g.link)}" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;background:#FCEEEE;color:#4A1521;padding:14px 22px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">Go to the store →</a>${payLines()}${proofLink(g.name)}`
+      : `<p style="margin:0;font-size:15px;color:#5E3038">Send the amount to the account below, then send us your proof of payment.</p>${payLines()}${proofLink(g.name)}`;
+    wireCopy(modal);
+    modal.hidden = false; $('gmClose').focus();
+  });
+  $('gmClose').onclick = close;
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+  modal.onkeydown = (e) => { if (e.key === 'Escape') close(); };
 }
 
-// Copy account number
-if ($('copyBtn')) {
-  $('copyBtn').onclick = async () => {
-    try { await navigator.clipboard.writeText(ACCOUNT_NUMBER); } catch (e) {}
-    $('copyBtn').textContent = 'Copied ✓';
-    setTimeout(() => { $('copyBtn').textContent = 'Copy'; }, 2500);
-  };
+// Cash gift block
+document.querySelectorAll('.payBankLine').forEach((el) => { el.textContent = PAYMENT.bank + ' · ' + PAYMENT.accountName; });
+document.querySelectorAll('.payNumber').forEach((el) => { el.textContent = PAYMENT.accountNumber; });
+document.querySelectorAll('.proofLink').forEach((el) => {
+  el.href = proofHref('');
+  if (PAYMENT.whatsapp) { el.target = '_blank'; el.rel = 'noopener'; el.textContent = 'Send proof on WhatsApp →'; }
+});
+wireCopy(document);
+
+// Our Story page
+if ($('storyChapters')) {
+  $('storyChapters').innerHTML = STORY.map((c, i) => `<article style="display:flex;flex-wrap:wrap;gap:16px 48px">
+<div style="flex:0 0 160px"><p style="margin:0;${SERIF}font-size:64px;line-height:1;color:#4A1521">${esc(c.year)}</p>
+<p style="margin:8px 0 0;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">Page ${i + 1}</p></div>
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px;border-top:1px solid #6E1F2E;padding-top:16px">
+<h2 style="margin:0;${SERIF}font-weight:400;font-size:40px;line-height:1.05;font-style:italic;color:#4A1521">${esc(c.title)}</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#5E3038">${esc(c.text)}</p></div></article>`).join('');
+}
+if ($('qaList')) {
+  $('qaList').innerHTML = QA.map((x) => `<article style="background:#FFFFFF;padding:32px;display:flex;flex-direction:column;gap:20px">
+<h3 style="margin:0;${SERIF}font-weight:400;font-size:30px;line-height:1.15;color:#4A1521">${esc(x.q)}</h3>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div style="border-top:1px solid #C98A8F;padding-top:12px"><p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">Rukii</p><p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(x.rukii)}</p></div>
+<div style="border-top:1px solid #C98A8F;padding-top:12px"><p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">Chuks</p><p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(x.chuks)}</p></div>
+</div></article>`).join('');
 }
 
 // Music: "Open our story" welcome screen + floating play/pause button on every page
