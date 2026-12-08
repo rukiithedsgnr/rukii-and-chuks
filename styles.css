@@ -40,3 +40,6 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif}
 #giftModal{position:fixed;inset:0;z-index:80;background:rgba(40,10,16,0.6);display:flex;align-items:center;justify-content:center;padding:16px}
 @media (max-width: 600px){#qaList div[style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}#storyChapters article > div:first-child{flex-basis:100%!important}}
 @media (max-width: 600px){#welcomeNote{padding:72px 20px!important}#notePhotos figure{width:84%!important}#numbersList{grid-template-columns:repeat(2,minmax(0,1fr))!important}#numbersList p:first-child{font-size:52px!important}}
+/* Lace border around the welcome-note photos: scalloped edge with eyelet holes */
+.lace{padding:18px;background:radial-gradient(circle,#FBE8E6 20%,transparent 24%) 0 0/20px 20px round,#FFFFFF;-webkit-mask:radial-gradient(circle,#000 68%,transparent 71%) 0 0/20px 20px round,linear-gradient(#000 0 0) center/calc(100% - 20px) calc(100% - 20px) no-repeat;mask:radial-gradient(circle,#000 68%,transparent 71%) 0 0/20px 20px round,linear-gradient(#000 0 0) center/calc(100% - 20px) calc(100% - 20px) no-repeat;filter:drop-shadow(0 8px 14px rgba(74,21,33,.14))}
+.lace > div{box-shadow:0 0 0 6px #FFFFFF,0 0 0 7px #EBC8CA}
