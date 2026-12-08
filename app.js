@@ -222,10 +222,9 @@ if ($('qaList')) {
   $('qaList').innerHTML = QA.map((x) => `<article style="background:#FFFFFF;padding:32px;display:flex;flex-direction:column;gap:20px">
 <h3 style="margin:0;${SERIF}font-weight:400;font-size:30px;line-height:1.15;color:#4A1521">${esc(x.q)}</h3>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
-${[['Rukii', x.rukii, x.rukiiAudio], ['Chuks', x.chuks, x.chuksAudio]].map(([who, txt, au]) => `<div style="border-top:1px solid #C98A8F;padding-top:12px;display:flex;flex-direction:column;gap:10px">
+${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="border-top:1px solid #C98A8F;padding-top:12px;display:flex;flex-direction:column;gap:10px">
 <p style="margin:0;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">${who}</p>
-<p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(txt)}</p>
-${au ? `<button type="button" class="vnBtn vnSmall" data-voice="${esc(au)}" aria-label="Hear ${who} answer"><span class="vnIcon" aria-hidden="true"></span><span class="vnLabel">Hear ${who}</span></button>` : ''}</div>`).join('')}
+<p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(txt)}</p></div>`).join('')}
 </div></article>`).join('');
 }
 

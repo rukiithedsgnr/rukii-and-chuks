@@ -53,8 +53,7 @@ const STORY = [
 
 // Questions answered by both of you. Fill in each answer.
 const QA = [
-  // Voice notes: add rukiiAudio / chuksAudio, e.g. rukiiAudio: 'voice/q1-rukii.m4a'
-  { q: 'What was your first impression of each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]', rukiiAudio: '', chuksAudio: '' },
+  { q: 'What was your first impression of each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
   { q: 'When did you know this was the one?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
   { q: 'How did you make long distance work?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
   { q: 'What\'s your favourite thing about each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
