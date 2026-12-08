@@ -338,7 +338,22 @@ if ($('qaList')) {
   }));
 
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    // the photo column triggers both sliding photos together
+    if (e.target.id === 'notePhotos') e.target.querySelectorAll('.slideL, .slideR').forEach((f) => f.classList.add('in'));
+    io.unobserve(e.target);
   }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv, .slideL, .slideR, .typed, .words').forEach((el) => io.observe(el));
+  const start = () => {
+    document.querySelectorAll('.rv, .typed, .words').forEach((el) => io.observe(el));
+    const photos = document.getElementById('notePhotos');
+    if (photos) io.observe(photos);
+  };
+  // Wait until the "Open our story" cover is gone, so nothing animates unseen behind it
+  const cover = document.getElementById('welcome');
+  if (cover && !cover.hidden && document.getElementById('openStory')) {
+    document.getElementById('openStory').addEventListener('click', () => setTimeout(start, 650));
+  } else {
+    start();
+  }
 })();
