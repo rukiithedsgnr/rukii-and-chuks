@@ -185,3 +185,24 @@ if ($('copyBtn')) {
     play(); // continues on the next page where browsers allow; otherwise the button shows paused
   }
 })();
+
+// Keep "Rukii & Chuks" on one line, as wide as the screen allows
+(() => {
+  const els = document.querySelectorAll('[data-fit]');
+  if (!els.length) return;
+  const fit = () => els.forEach((el) => {
+    const box = el.parentElement.getBoundingClientRect().width;
+    if (!box) return;
+    const target = Math.min(box, window.innerWidth - 32) * 0.94;
+    el.style.fontSize = '100px';
+    const r = document.createRange(); r.selectNodeContents(el);
+    const w = r.getBoundingClientRect().width;
+    if (w) el.style.fontSize = Math.min(240, Math.floor(100 * target / w)) + 'px';
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  const w = document.getElementById('welcome');
+  if (w) new MutationObserver(fit).observe(w, { attributes: true, attributeFilter: ['hidden'] });
+})();
