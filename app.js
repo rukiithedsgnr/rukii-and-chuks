@@ -39,18 +39,31 @@ if ($('stdPhotos')) {
 // Shared album
 if (ALBUM_URL && $('albumLink')) { $('albumLink').href = ALBUM_URL; $('albumLink').hidden = false; }
 
-// RSVP
-if ($('replyList')) {
-  const pill = 'min-height:44px;padding:12px 22px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:1px solid #FFFFFF;';
-  let reply = 'yes';
-  const renderReplies = () => {
-    $('replyList').innerHTML = [['yes', 'Joyfully accepts'], ['no', 'Regretfully declines']].map(([id, l]) =>
-      `<button type="button" data-r="${id}" aria-pressed="${reply === id}" style="${pill}${reply === id ? 'background:#FCEEEE;color:#4A1521;' : 'background:transparent;color:#FFFFFF;'}">${l}</button>`).join('');
-    $('replyList').querySelectorAll('button').forEach((b) => b.onclick = () => { reply = b.dataset.r; renderReplies(); });
+// RSVP (attending guests only) -> Google Form
+if ($('sendRsvp')) {
+  $('sendRsvp').onclick = async () => {
+    const name = $('rsvpName').value.trim();
+    $('rsvpError').hidden = true;
+    if (!name) { $('rsvpError').textContent = 'Please add your full name.'; $('rsvpError').hidden = false; $('rsvpName').focus(); return; }
+    $('sendRsvp').disabled = true; $('sendRsvp').textContent = 'Sending…';
+    try {
+      if (RSVP_FORM.action) {
+        const body = new URLSearchParams({
+          [RSVP_FORM.name]: name,
+          [RSVP_FORM.contact]: $('rsvpContact').value.trim(),
+          [RSVP_FORM.guests]: $('rsvpGuests').value,
+          [RSVP_FORM.note]: $('rsvpNote').value.trim()
+        });
+        await fetch(RSVP_FORM.action, { method: 'POST', mode: 'no-cors', body });
+      }
+      $('rsvpForm').hidden = true; $('rsvpDone').hidden = false;
+    } catch (e) {
+      $('rsvpError').textContent = 'That didn\'t send — please check your connection and try again.'; $('rsvpError').hidden = false;
+    }
+    $('sendRsvp').disabled = false; $('sendRsvp').textContent = 'Joyfully accept';
   };
-  renderReplies();
-  $('sendRsvp').onclick = () => { $('rsvpForm').hidden = true; $('rsvpDone').hidden = false; };
 }
+
 // Song requests -> Google Form
 if ($('sendSong')) {
   $('sendSong').onclick = async () => {

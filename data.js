@@ -19,6 +19,9 @@ const SONG_FORM = {
   song: 'entry.114224093'
 };
 
+// RSVPs go to the RSVP Google Form. Leave action '' until the form is connected.
+const RSVP_FORM = { action: '', name: '', contact: '', guests: '', note: '' };
+
 // Quiz — answer: 'A' = Rukii, 'B' = Chuks
 const QUIZ = [
   { text: 'Who said "I love you" first?', answer: 'B', story: '' },

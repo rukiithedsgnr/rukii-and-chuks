@@ -263,23 +263,18 @@
 <div style="text-align: center">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #FFFFFF">Epilogue · RSVP</p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1">Will you be in <span style="font-style: italic">our story?</span></h2>
-<p style="margin: 16px 0 0; color: #F3D9D3">For the wedding — church &amp; reception. Kindly respond by [RSVP DEADLINE].</p>
+<p style="margin: 16px 0 0; color: #F3D9D3">Joining us for the wedding — church &amp; reception? Kindly RSVP by [RSVP DEADLINE].</p>
 </div>
 
 <form id="rsvpForm" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Full name<input type="text" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Phone or email<input type="text" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Full name<input id="rsvpName" type="text" autocomplete="name" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Phone or email<input id="rsvpContact" type="text" autocomplete="tel" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
 </div>
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
-<legend style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 12px">Your reply</legend>
-<div id="replyList" style="display: flex; flex-wrap: wrap; gap: 10px">
-
-</div>
-</fieldset>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Number of guests<select style="background: #6E1F2E; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">A note for our margins<textarea rows="3" style="background: transparent; border: 1px solid #C98A8F; color: #FFFFFF; font-size: 16px; padding: 12px"></textarea></label>
-<button id="sendRsvp" type="button" style="align-self: center; background: #FCEEEE; color: #4A1521; border: 0; padding: 18px 48px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; min-height: 44px">Send RSVP</button>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Number of guests (including you)<select id="rsvpGuests" style="background: #6E1F2E; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">A note for our margins<textarea id="rsvpNote" rows="3" style="background: transparent; border: 1px solid #C98A8F; color: #FFFFFF; font-size: 16px; padding: 12px"></textarea></label>
+<button id="sendRsvp" type="button" style="align-self: center; background: #FCEEEE; color: #4A1521; border: 0; padding: 18px 48px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; min-height: 44px">Joyfully accept</button>
+<p id="rsvpError" hidden role="alert" style="margin: 0; text-align: center; font-size: 14px; color: #FFFFFF"></p>
 </form>
 
 
