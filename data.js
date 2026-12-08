@@ -53,7 +53,8 @@ const STORY = [
 
 // Questions answered by both of you. Fill in each answer.
 const QA = [
-  { q: 'What was your first impression of each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
+  // Voice notes: add rukiiAudio / chuksAudio, e.g. rukiiAudio: 'voice/q1-rukii.m4a'
+  { q: 'What was your first impression of each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]', rukiiAudio: '', chuksAudio: '' },
   { q: 'When did you know this was the one?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
   { q: 'How did you make long distance work?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
   { q: 'What\'s your favourite thing about each other?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' },
@@ -87,6 +88,9 @@ const WISHES = [
 ];
 
 // ===== Wish list (wishlist.html) =====
+// Your thank-you voice note for gifters, e.g. 'voice/thank-you.m4a'. Leave '' to show "coming soon".
+const THANK_YOU_AUDIO = '';
+
 // How guests pay for a gift. Shown when they tap "I'll get this".
 const PAYMENT = {
   bank: 'PocketApp',

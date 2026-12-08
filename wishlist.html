@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{if(sessionStorage.getItem('turn'))document.documentElement.classList.add('turning')}catch(e){}</script>
+
 </head>
 <body>
 
@@ -33,6 +35,13 @@
 <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 72px; line-height: 1; color: #4A1521">Our <span style="font-style: italic">wish list</span></h1>
 </div>
 <p style="margin: 0; flex: 1 1 360px; max-width: 460px; color: #5E3038">Our story continues in our first home together. Your presence is the greatest gift; if you'd like to bless us further, here's what will help us write the next chapter.</p>
+</div>
+<div id="thanksNote" style="background: #FBE8E6; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center">
+<button id="thanksPlay" type="button" class="vnBtn" aria-label="Play our thank-you voice note"><span class="vnIcon" aria-hidden="true"></span></button>
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1.1; color: #4A1521">A little thank-you from us</p>
+<p id="thanksSub" style="margin: 4px 0 0; font-size: 14px; color: #5E3038">Press play to hear Rukii &amp; Chuks say thank you to everyone who blesses our home.</p>
+</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
 <div id="giftsList" style="display: contents"></div>

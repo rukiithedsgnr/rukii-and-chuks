@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Mrs+Saint+Delafield&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{if(sessionStorage.getItem('turn'))document.documentElement.classList.add('turning')}catch(e){}</script>
+
 </head>
 <body>
 <div style="background: #FFFFFF; color: #4A1521; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6">
@@ -306,7 +308,8 @@
 </div>
 <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome" hidden>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 32px; width: 100%; max-width: 1240px; box-sizing: border-box">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #7A2C3A">You are invited to read</p>
+<p id="inviteDear" hidden style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 4vw, 36px); color: #6E1F2E"></p>
+<p id="inviteLine" style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #7A2C3A">You are invited to read</p>
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(30px, 5vw, 44px); font-style: italic; color: #4A1521">A Chapter Called Us</p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 12vw, 200px); line-height: 0.95; letter-spacing: -0.01em; white-space: nowrap; color: #4A1521" data-fit>Rukii <span style="font-style: italic">&amp;</span> Chuks</h2>
 <div aria-hidden="true" style="width: 84px; height: 84px; border-radius: 50% 46% 52% 48% / 48% 52% 47% 53%; background: radial-gradient(circle at 35% 30%, #8A2A3C, #5A1424 70%); box-shadow: 0 3px 8px rgba(74, 21, 33, 0.35), inset 0 0 0 6px rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-family: 'Mrs Saint Delafield', cursive; font-size: 40px; line-height: 1; color: #FFFFFF; padding-top: 8px; box-sizing: border-box">RC</div>

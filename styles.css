@@ -55,3 +55,24 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif}
 .words .wd{opacity:0;filter:blur(3px);transition:opacity .5s ease,filter .5s ease}
 .words.in .wd{opacity:1;filter:none}
 @media (prefers-reduced-motion: reduce){.rv,.slideL,.slideR,.typed .ch,.words .wd{opacity:1!important;transform:none!important;translate:none!important;filter:none!important;transition:none!important}}
+
+/* ---------- Page turn ---------- */
+html.turning body{opacity:0}
+.pageTurn{position:fixed;inset:0;z-index:300;pointer-events:none;perspective:2200px}
+.leaf{position:absolute;inset:0;background:linear-gradient(90deg,#F3CFD0 0%,#FBE8E6 6%,#FBE8E6 100%);transform-origin:left center;transform:rotateY(-105deg);opacity:0;display:flex;align-items:center;justify-content:center;box-shadow:-30px 0 60px rgba(74,21,33,.18)}
+.leafTitle{margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(28px,4vw,48px);color:#6E1F2E;text-align:center;padding:0 24px}
+.leaf.cover{transform:rotateY(0);opacity:1;transition:none}
+.leaf.incoming{transform:rotateY(0);opacity:1;transition:transform .6s cubic-bezier(.4,.1,.3,1),opacity .2s ease}
+.leaf.away{transform:rotateY(-105deg);opacity:0;transition:transform .95s cubic-bezier(.5,0,.2,1) .15s,opacity .4s ease .7s}
+/* ---------- Reading ribbon ---------- */
+.ribbon{position:fixed;top:0;left:0;right:0;height:3px;background:#6E1F2E;transform-origin:left center;transform:scaleX(0);z-index:90}
+/* ---------- Voice note buttons ---------- */
+.vnBtn{width:60px;height:60px;border-radius:50%;border:0;background:#6E1F2E;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;flex-shrink:0}
+.vnBtn:disabled{opacity:.45;cursor:default}
+.vnBtn:focus-visible{outline:2px solid #4A1521;outline-offset:3px}
+.vnIcon{width:0;height:0;border-left:14px solid #FFFFFF;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vnBtn.playing .vnIcon{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,#FFFFFF 0 35%,transparent 35% 65%,#FFFFFF 65%)}
+.vnSmall{width:auto;height:44px;border-radius:22px;padding:0 18px 0 14px;align-self:flex-start;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.vnSmall .vnIcon{border-left-width:10px;border-top-width:6px;border-bottom-width:6px;margin-left:0}
+.vnSmall.playing .vnIcon{width:10px;height:12px}
+@media (prefers-reduced-motion: reduce){.leaf{display:none}html.turning body{opacity:1}}

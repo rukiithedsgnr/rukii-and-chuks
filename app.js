@@ -222,8 +222,10 @@ if ($('qaList')) {
   $('qaList').innerHTML = QA.map((x) => `<article style="background:#FFFFFF;padding:32px;display:flex;flex-direction:column;gap:20px">
 <h3 style="margin:0;${SERIF}font-weight:400;font-size:30px;line-height:1.15;color:#4A1521">${esc(x.q)}</h3>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
-<div style="border-top:1px solid #C98A8F;padding-top:12px"><p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">Rukii</p><p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(x.rukii)}</p></div>
-<div style="border-top:1px solid #C98A8F;padding-top:12px"><p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">Chuks</p><p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(x.chuks)}</p></div>
+${[['Rukii', x.rukii, x.rukiiAudio], ['Chuks', x.chuks, x.chuksAudio]].map(([who, txt, au]) => `<div style="border-top:1px solid #C98A8F;padding-top:12px;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8A3A48">${who}</p>
+<p style="margin:0;font-size:16px;line-height:1.65;color:#5E3038">${esc(txt)}</p>
+${au ? `<button type="button" class="vnBtn vnSmall" data-voice="${esc(au)}" aria-label="Hear ${who} answer"><span class="vnIcon" aria-hidden="true"></span><span class="vnLabel">Hear ${who}</span></button>` : ''}</div>`).join('')}
 </div></article>`).join('');
 }
 
@@ -233,6 +235,7 @@ if ($('qaList')) {
   const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const audio = new Audio(SONG);
   audio.loop = true; audio.preload = 'auto'; audio.volume = 0.6;
+  window.bgMusic = audio;
   const t = parseFloat(store.get('songTime'));
   if (t) audio.addEventListener('loadedmetadata', () => { audio.currentTime = t % (audio.duration || Infinity); }, { once: true });
   const btn = document.createElement('button');
@@ -356,4 +359,92 @@ if ($('qaList')) {
   } else {
     start();
   }
+})();
+
+
+// ---------- Personal invitations: ?to=Name ----------
+(() => {
+  let name = '';
+  try {
+    const p = new URLSearchParams(location.search).get('to');
+    if (p) { name = p.trim().slice(0, 60); sessionStorage.setItem('guest', name); }
+    else name = sessionStorage.getItem('guest') || '';
+  } catch (e) {}
+  if (!name) return;
+  if ($('inviteDear')) { $('inviteDear').textContent = 'Dear ' + name + ','; $('inviteDear').hidden = false; }
+  if ($('rsvpName') && !$('rsvpName').value) $('rsvpName').value = name;
+})();
+
+// ---------- Voice notes (Q&A and thank-you) ----------
+(() => {
+  let current = null, currentBtn = null, restore = null;
+  const stop = () => {
+    if (current) { current.pause(); current = null; }
+    if (currentBtn) currentBtn.classList.remove('playing');
+    currentBtn = null;
+    if (window.bgMusic && restore !== null) { window.bgMusic.volume = restore; restore = null; }
+  };
+  const play = (src, btn) => {
+    if (currentBtn === btn) { stop(); return; }
+    stop();
+    current = new Audio(src); currentBtn = btn;
+    if (window.bgMusic) { restore = window.bgMusic.volume; window.bgMusic.volume = 0.12; }
+    btn.classList.add('playing');
+    current.onended = stop;
+    current.play().catch(stop);
+  };
+  document.querySelectorAll('[data-voice]').forEach((b) => b.addEventListener('click', () => play(b.dataset.voice, b)));
+  if ($('thanksPlay')) {
+    if (THANK_YOU_AUDIO) $('thanksPlay').addEventListener('click', () => play(THANK_YOU_AUDIO, $('thanksPlay')));
+    else { $('thanksPlay').disabled = true; $('thanksSub').textContent = 'Our thank-you voice note is coming soon.'; }
+  }
+})();
+
+// ---------- Page turns between pages + reading ribbon ----------
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const titles = { 'index.html': 'A Chapter Called Us', '': 'A Chapter Called Us', 'story.html': 'Prologue · Our Story', 'gallery.html': 'Chapter II · Illustrations', 'wishlist.html': 'Chapter IX · Our Wish List' };
+  const sheet = document.createElement('div');
+  sheet.className = 'pageTurn'; sheet.setAttribute('aria-hidden', 'true');
+  sheet.innerHTML = '<div class="leaf"><p class="leafTitle"></p></div>';
+  document.body.appendChild(sheet);
+  const leaf = sheet.firstChild, title = leaf.firstChild;
+  const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: (k) => { try { sessionStorage.removeItem(k); } catch (e) {} } };
+
+  // arriving: the page we came "through" turns away
+  const arriving = store.get('turn');
+  if (arriving) {
+    store.del('turn');
+    title.textContent = arriving;
+    leaf.classList.add('cover');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.documentElement.classList.remove('turning');
+      leaf.classList.remove('cover'); leaf.classList.add('away');
+    }));
+  }
+  // leaving: a page swings over, then we go
+  if (!reduce) document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    const file = url.pathname.split('/').pop();
+    if (!(file in titles)) return;
+    e.preventDefault();
+    title.textContent = titles[file];
+    leaf.classList.remove('away'); leaf.classList.add('incoming');
+    store.set('turn', titles[file]);
+    setTimeout(() => { location.href = url.href; }, 620);
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { leaf.className = 'leaf'; document.documentElement.classList.remove('turning'); } });
+
+  // reading ribbon
+  const ribbon = document.createElement('div');
+  ribbon.className = 'ribbon'; ribbon.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ribbon);
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    ribbon.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
