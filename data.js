@@ -20,7 +20,14 @@ const SONG_FORM = {
 };
 
 // RSVPs go to the RSVP Google Form. Leave action '' until the form is connected.
-const RSVP_FORM = { action: '', name: '', email: '', guests: '', note: '', code: '' };
+const RSVP_FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSd4-kuMjW9jacblEgCxP2k6FpkJEpQdJ26zxMxvHpjzJMM12w/formResponse',
+  name: 'entry.634822540',
+  email: 'entry.260587607',
+  guests: 'entry.295424969',
+  note: 'entry.1135184760',
+  code: 'entry.1209332645'
+};
 
 // Quiz — answer: 'A' = Rukii, 'B' = Chuks
 const QUIZ = [
