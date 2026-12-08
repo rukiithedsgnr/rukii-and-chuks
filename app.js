@@ -6,7 +6,7 @@ const SERIF = "font-family:'Instrument Serif',serif;";
 // Contents
 const TOC = [
   ['#story', 'Prologue', 'Once upon a time'], ['#events', 'I', 'The Ceremonies'], ['#gallery', 'II', 'Illustrations'],
-  ['#quiz', 'III', 'The Characters'], ['#party', 'IV', 'The Supporting Cast'], ['#attire', 'V', 'The Wardrobe'],
+  ['#quiz', 'III', 'The Characters'], ['#numbers', 'IV', 'By the Numbers'], ['#attire', 'V', 'The Wardrobe'],
   ['#travel', 'VI', 'The Journey'], ['#songs', 'VII', 'The Soundtrack'], ['#wishes', 'VIII', 'Notes in the Margins'],
   ['#gifts', 'IX', 'The Next Chapter'], ['#rsvp', 'Epilogue', 'Will you be in our story?']
 ];
@@ -29,12 +29,9 @@ function tickCountdown() {
 }
 tickCountdown(); setInterval(tickCountdown, 30000);
 
-// Save the Date photos (black and white)
-if ($('stdPhotos')) {
-  $('stdPhotos').innerHTML = SAVE_THE_DATE_PHOTOS.map((src, i) => `<div style="aspect-ratio:1 / 1;background:#F6D6D6;display:flex;align-items:center;justify-content:center;overflow:hidden">${src
-    ? `<img src="${esc(src)}" alt="Rukii and Chuks, photo ${i + 1}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)">`
-    : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">[Photo ${i + 1}]</span>`}</div>`).join('');
-}
+// Featured photo + logo
+if ($('featurePhoto') && FEATURE_PHOTO) $('featurePhoto').innerHTML = `<img src="${esc(FEATURE_PHOTO)}" alt="Rukii and Chuks" style="width:100%;height:100%;object-fit:cover;display:block">`;
+if ($('logoSlot') && LOGO) { $('logoSlot').innerHTML = `<img src="${esc(LOGO)}" alt="Rukii and Chuks" style="width:min(220px,50vw);height:auto;display:block">`; $('logoSlot').hidden = false; }
 
 // Shared album
 if (ALBUM_URL && $('albumLink')) { $('albumLink').href = ALBUM_URL; $('albumLink').hidden = false; }
@@ -114,12 +111,11 @@ if ($('quizList')) {
   renderQuiz();
 }
 
-// Supporting cast
-if ($('partyList')) {
-  $('partyList').innerHTML = PARTY.map(([n, r]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
-<div role="img" aria-label="${esc(n)}" style="width:100%;max-width:200px;aspect-ratio:1;border-radius:50%;background:#FBE8E6;border:2px solid #FFFFFF;box-shadow:0 0 0 1px #C98A8F"></div>
-<p style="margin:0;${SERIF}font-size:26px;color:#4A1521">${esc(n)}</p>
-<p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">${esc(r)}</p></div>`).join('');
+// By the Numbers
+if ($('numbersList')) {
+  $('numbersList').innerHTML = NUMBERS.map(([n, label]) => `<div style="background:#FFFFFF;padding:36px 28px;display:flex;flex-direction:column;gap:8px">
+<p style="margin:0;${SERIF}font-size:72px;line-height:1;color:#4A1521">${esc(n)}</p>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#5E3038">${esc(label)}</p></div>`).join('');
 }
 
 // Gallery (home shows the first 4; gallery.html shows all)

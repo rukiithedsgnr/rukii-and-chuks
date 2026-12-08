@@ -39,3 +39,4 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif}
 #openStory:focus:not(:focus-visible){outline:none}
 #giftModal{position:fixed;inset:0;z-index:80;background:rgba(40,10,16,0.6);display:flex;align-items:center;justify-content:center;padding:16px}
 @media (max-width: 600px){#qaList div[style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}#storyChapters article > div:first-child{flex-basis:100%!important}}
+@media (max-width: 600px){#feature{padding:48px 16px 16px!important}#featurePhoto{aspect-ratio:4 / 3!important}#numbersList{grid-template-columns:repeat(2,minmax(0,1fr))!important}#numbersList p:first-child{font-size:52px!important}}

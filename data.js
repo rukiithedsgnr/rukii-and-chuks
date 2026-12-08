@@ -3,8 +3,11 @@
 // Wedding date and time for the countdown, e.g. '2027-04-24T14:00:00+01:00'. Leave '' to show [00].
 const WEDDING_DATE = '';
 
-// Save the Date — three photos shown in black and white, e.g. ['photos/std1.jpg', 'photos/std2.jpg', 'photos/std3.jpg']
-const SAVE_THE_DATE_PHOTOS = ['', '', ''];
+// Featured landscape photo under the countdown, e.g. 'photos/feature.jpg'. Leave '' for the placeholder.
+const FEATURE_PHOTO = '';
+
+// Your logo (SVG), shown under the featured photo, e.g. 'logo.svg'. Leave '' to hide.
+const LOGO = '';
 
 // Shared photo album (Google Photos, iCloud, Google Drive…). Paste the share link between the quotes.
 const ALBUM_URL = '';
@@ -55,9 +58,14 @@ const QA = [
   { q: 'What are you most looking forward to in marriage?', rukii: '[Rukii\'s answer]', chuks: '[Chuks\'s answer]' }
 ];
 
-const PARTY = [
-  ['[Name]', 'Maid of Honour'], ['[Name]', 'Best Man'], ['[Name]', 'Bridesmaid'], ['[Name]', 'Groomsman'],
-  ['[Name]', 'Bridesmaid'], ['[Name]', 'Groomsman'], ['[Name]', 'Flower Girl'], ['[Name]', 'Ring Bearer']
+// Chapter IV · By the Numbers — [number, label]. Replace the [bracketed] ones.
+const NUMBERS = [
+  ['1', 'birthday post on X that started it all'],
+  ['2', 'years before we met in person'],
+  ['[000]', 'kilometres between us'],
+  ['[00]', 'flights and road trips to see each other'],
+  ['[000]', 'hours on video calls (at least)'],
+  ['1', 'yes — and forever to go']
 ];
 
 // Photos — [caption, file]. Put photos in the "photos" folder, e.g. ['Where it began', 'photos/01.jpg'].
@@ -78,7 +86,7 @@ const WISHES = [
 // How guests pay for a gift. Shown when they tap "I'll get this".
 const PAYMENT = {
   bank: 'PocketApp',
-  accountName: 'PIGGYVEST/BLESSING OGHENERUKEVWE BUBU',
+  accountName: 'BLESSING OGHENERUKEVWE BUBU',
   accountNumber: '9315044460',
   whatsapp: '' // number guests send their payment receipt to, with country code, e.g. '2348012345678'
 };
