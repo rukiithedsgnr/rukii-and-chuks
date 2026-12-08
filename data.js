@@ -9,6 +9,10 @@ const SAVE_THE_DATE_PHOTOS = ['', '', ''];
 // Shared photo album (Google Photos, iCloud, Google Drive…). Paste the share link between the quotes.
 const ALBUM_URL = '';
 
+// Background music (royalty-free). Leave '' to turn music off.
+// TEMPORARY link (expires 12 Dec 2026) — replace with 'music/our-song.mp3' once the file is uploaded.
+const SONG = 'https://pikaso.cdnpk.net/private/production/6300033011/a3698cf5-6e5b-4267-b3f0-ff1f49e9b0b5.mp3?token=exp=1797033600~hmac=921fe467649614ebcc97a758cf620ffbb766ac3da8e68507f009e3ba6d863b79';
+
 const ACCOUNT_NUMBER = '[Account number]';
 
 // Quiz — answer: 'A' = Rukii, 'B' = Chuks

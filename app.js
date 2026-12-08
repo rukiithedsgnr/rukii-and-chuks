@@ -144,3 +144,44 @@ if ($('copyBtn')) {
     setTimeout(() => { $('copyBtn').textContent = 'Copy'; }, 2500);
   };
 }
+
+// Music: "Open our story" welcome screen + floating play/pause button on every page
+(() => {
+  if (!SONG) return;
+  const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  const audio = new Audio(SONG);
+  audio.loop = true; audio.preload = 'auto'; audio.volume = 0.6;
+  const t = parseFloat(store.get('songTime'));
+  if (t) audio.addEventListener('loadedmetadata', () => { audio.currentTime = t % (audio.duration || Infinity); }, { once: true });
+  const btn = document.createElement('button');
+  btn.id = 'musicBtn'; btn.type = 'button';
+  btn.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>';
+  document.body.appendChild(btn);
+  const paint = () => {
+    const on = !audio.paused;
+    btn.classList.toggle('playing', on);
+    btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    btn.setAttribute('aria-pressed', on);
+  };
+  const play = () => audio.play().then(() => store.set('songOn', '1')).catch(() => {}).finally(paint);
+  btn.onclick = () => { if (audio.paused) play(); else { audio.pause(); store.set('songOn', '0'); paint(); } };
+  audio.addEventListener('play', paint); audio.addEventListener('pause', paint);
+  setInterval(() => { if (!audio.paused) store.set('songTime', audio.currentTime); }, 1000);
+  window.addEventListener('pagehide', () => store.set('songTime', audio.currentTime));
+  paint();
+  const welcome = $('welcome');
+  if (welcome && !store.get('opened')) {
+    welcome.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('openStory').focus();
+    $('openStory').onclick = () => {
+      store.set('opened', '1');
+      play();
+      welcome.classList.add('closing');
+      document.body.style.overflow = '';
+      setTimeout(() => { welcome.hidden = true; }, 700);
+    };
+  } else if (store.get('songOn') === '1') {
+    play(); // continues on the next page where browsers allow; otherwise the button shows paused
+  }
+})();
