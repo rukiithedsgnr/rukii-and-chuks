@@ -63,7 +63,7 @@ const NUMBERS = [
   ['1', 'birthday post on X that started it all'],
   ['2', 'years before we met in person'],
   ['[000]', 'kilometres between us'],
-  ['[00]', 'flights and road trips to see each other'],
+  ['5', 'flights and road trips to see each other'],
   ['[000]', 'hours on video calls (at least)'],
   ['1', 'yes — and forever to go']
 ];
