@@ -43,7 +43,8 @@ const QUIZ = [
 // ===== Our Story page (story.html) =====
 // Each chapter: year, title, text. Replace the [bracketed] parts with your own words.
 const STORY = [
-  { year: '2023', title: 'A birthday on X', text: 'Our first encounter was on X (Twitter), on Rukii\'s 22nd birthday. [What happened — who messaged first, what was said?]' },
+  { year: '2023', title: 'A birthday on X', text: 'It started on X (Twitter), on Rukii\'s 22nd birthday — a conversation that turned into a friendship. We talked every single day. [Add what happened — who messaged first, what was said?]' },
+  { year: '2024', title: 'Friends became more', text: 'In October 2024, after more than a year of friendship, we started dating — still miles apart, Rukii in Port Harcourt and Chuks in Lagos. [Add how it happened.]' },
   { year: '2025', title: 'We finally met', text: '[Where and how you met in person for the first time, and what that day felt like.]' },
   { year: '2026', title: 'The proposal', text: '[How Chuks proposed — the place, the moment, the yes.]' },
   { year: '2027', title: 'A new chapter', text: 'And now, we\'re getting married. [A line about what comes next.]' }
@@ -60,11 +61,13 @@ const QA = [
 
 // Chapter IV · By the Numbers — [number, label]. Replace the [bracketed] ones.
 const NUMBERS = [
-  ['1', 'birthday post on X that started it all'],
-  ['2', 'years before we met in person'],
-  ['[000]', 'kilometres between us'],
+  ['1', 'birthday post on X that started a friendship, in 2023'],
+  ['1+', 'year as friends before we started dating'],
+  ['2', 'years of dating, since October 2024'],
+  ['~450', 'kilometres between Port Harcourt and Lagos'],
   ['5', 'flights and road trips to see each other'],
-  ['[000]', 'hours on video calls (at least)'],
+  ['1,000+', 'days of talking — every single day since 2023'],
+  ['1,500+', 'hours on video calls (a modest guess)'],
   ['1', 'yes — and forever to go']
 ];
 
