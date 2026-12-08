@@ -63,7 +63,7 @@ const PAYMENT = {
   bank: '[Bank name]',
   accountName: '[Account name]',
   accountNumber: '[Account number]',
-  whatsapp: '' // number guests send proof of payment to, with country code, e.g. '2348012345678'
+  whatsapp: '' // number guests send their payment receipt to, with country code, e.g. '2348012345678'
 };
 
 // Each gift: name, price, photo ('photos/sofa.jpg' or ''), link (a store page to buy it, or '' to show bank details),

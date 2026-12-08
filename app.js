@@ -118,10 +118,10 @@ const payLines = () => `<div style="background:#FCEEEE;padding:18px 20px;display
 <p style="margin:0;font-size:13px;color:#5E3038">${esc(PAYMENT.bank)} · ${esc(PAYMENT.accountName)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><p style="margin:0;${SERIF}font-size:30px;letter-spacing:0.06em">${esc(PAYMENT.accountNumber)}</p>
 <button class="copyBtn" type="button" style="background:#6E1F2E;color:#FFFFFF;border:0;padding:10px 18px;min-height:44px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Copy</button></div></div>`;
-const proofHref = (item) => PAYMENT.whatsapp
-  ? `https://wa.me/${PAYMENT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Rukii & Chuks! I just sent a gift' + (item ? ' for the ' + item : '') + '. Here is my proof of payment:')}`
-  : 'index.html#rsvp';
-const proofLink = (item) => `<a href="${proofHref(item)}" ${PAYMENT.whatsapp ? 'target="_blank" rel="noopener"' : ''} style="align-self:flex-start;text-decoration:none;background:#6E1F2E;color:#FFFFFF;padding:14px 22px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">${PAYMENT.whatsapp ? 'Send proof on WhatsApp →' : 'Let us know in your RSVP →'}</a>`;
+const waHref = (item) => PAYMENT.whatsapp
+  ? `https://wa.me/${PAYMENT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Rukii & Chuks! I just sent a gift' + (item ? ' for the ' + item : '') + '. Here is my receipt:')}`
+  : '#';
+const proofLink = (item) => `<a href="${waHref(item)}" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;background:#6E1F2E;color:#FFFFFF;padding:14px 22px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">Send your receipt on WhatsApp →</a>`;
 const wireCopy = (root) => root.querySelectorAll('.copyBtn').forEach((b) => b.onclick = async () => {
   try { await navigator.clipboard.writeText(PAYMENT.accountNumber); } catch (e) {}
   b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy'; }, 2500);
@@ -147,9 +147,9 @@ ${action}</div></article>`;
     $('gmTitle').textContent = g.name;
     $('gmPrice').textContent = g.price;
     $('gmBody').innerHTML = g.link
-      ? `<p style="margin:0;font-size:15px;color:#5E3038">Buy it directly from the store, or send the amount to us and we'll get it.</p>
+      ? `<p style="margin:0;font-size:15px;color:#5E3038">Buy it directly from the store, or send the amount to us and we'll get it — then send us your receipt on WhatsApp.</p>
 <a href="${esc(g.link)}" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;background:#FCEEEE;color:#4A1521;padding:14px 22px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">Go to the store →</a>${payLines()}${proofLink(g.name)}`
-      : `<p style="margin:0;font-size:15px;color:#5E3038">Send the amount to the account below, then send us your proof of payment.</p>${payLines()}${proofLink(g.name)}`;
+      : `<p style="margin:0;font-size:15px;color:#5E3038">Send the amount to the account below, then send us your receipt on WhatsApp.</p>${payLines()}${proofLink(g.name)}`;
     wireCopy(modal);
     modal.hidden = false; $('gmClose').focus();
   });
@@ -162,8 +162,7 @@ ${action}</div></article>`;
 document.querySelectorAll('.payBankLine').forEach((el) => { el.textContent = PAYMENT.bank + ' · ' + PAYMENT.accountName; });
 document.querySelectorAll('.payNumber').forEach((el) => { el.textContent = PAYMENT.accountNumber; });
 document.querySelectorAll('.proofLink').forEach((el) => {
-  el.href = proofHref('');
-  if (PAYMENT.whatsapp) { el.target = '_blank'; el.rel = 'noopener'; el.textContent = 'Send proof on WhatsApp →'; }
+  el.href = waHref(''); el.target = '_blank'; el.rel = 'noopener'; el.textContent = 'Send your receipt on WhatsApp →';
 });
 wireCopy(document);
 
