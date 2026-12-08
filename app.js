@@ -62,7 +62,6 @@ if ($('sendRsvp')) {
         });
         await fetch(RSVP_FORM.action, { method: 'POST', mode: 'no-cors', body });
       }
-      $('rsvpCode').textContent = code;
       $('rsvpForm').hidden = true; $('rsvpDone').hidden = false;
     } catch (e) {
       $('rsvpError').textContent = 'That didn\'t send — please check your connection and try again.'; $('rsvpError').hidden = false;
