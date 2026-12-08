@@ -269,7 +269,7 @@
 <form id="rsvpForm" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Full name<input id="rsvpName" type="text" autocomplete="name" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Phone or email<input id="rsvpContact" type="text" autocomplete="tel" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Email<input id="rsvpContact" type="email" inputmode="email" autocomplete="email" style="background: transparent; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">Number of guests (including you)<select id="rsvpGuests" style="background: #6E1F2E; border: 0; border-bottom: 1px solid #C98A8F; color: #FFFFFF; font-size: 17px; padding: 10px 0; min-height: 44px"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF">A note for our margins<textarea id="rsvpNote" rows="3" style="background: transparent; border: 1px solid #C98A8F; color: #FFFFFF; font-size: 16px; padding: 12px"></textarea></label>
@@ -278,8 +278,11 @@
 </form>
 
 
-<div id="rsvpDone" hidden style="text-align: center; padding: 40px 0; border-top: 1px solid #C98A8F; border-bottom: 1px solid #C98A8F">
+<div id="rsvpDone" hidden style="text-align: center; padding: 40px 0; border-top: 1px solid #C98A8F; border-bottom: 1px solid #C98A8F; display: flex; flex-direction: column; align-items: center; gap: 16px">
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 36px; font-style: italic">Thank you — your name is now part of our story.</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #F3D9D3">Your access code</p>
+<p id="rsvpCode" style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 56px; letter-spacing: 0.12em; line-height: 1; color: #FFFFFF"></p>
+<p style="margin: 0; max-width: 460px; font-size: 15px; color: #F3D9D3">We've sent it to your email too. Please keep it safe and show it at the entrance on the day.</p>
 </div>
 
 </div>

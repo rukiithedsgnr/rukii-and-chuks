@@ -44,18 +44,25 @@ if ($('sendRsvp')) {
   $('sendRsvp').onclick = async () => {
     const name = $('rsvpName').value.trim();
     $('rsvpError').hidden = true;
+    const email = $('rsvpContact').value.trim();
     if (!name) { $('rsvpError').textContent = 'Please add your full name.'; $('rsvpError').hidden = false; $('rsvpName').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('rsvpError').textContent = 'Please add a valid email — your access code will be sent there.'; $('rsvpError').hidden = false; $('rsvpContact').focus(); return; }
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const rnd = new Uint32Array(4); (window.crypto || window.msCrypto).getRandomValues(rnd);
+    const code = 'RC-' + Array.from(rnd, (n) => chars[n % chars.length]).join('');
     $('sendRsvp').disabled = true; $('sendRsvp').textContent = 'Sending…';
     try {
       if (RSVP_FORM.action) {
         const body = new URLSearchParams({
           [RSVP_FORM.name]: name,
-          [RSVP_FORM.contact]: $('rsvpContact').value.trim(),
+          [RSVP_FORM.email]: email,
           [RSVP_FORM.guests]: $('rsvpGuests').value,
-          [RSVP_FORM.note]: $('rsvpNote').value.trim()
+          [RSVP_FORM.note]: $('rsvpNote').value.trim(),
+          [RSVP_FORM.code]: code
         });
         await fetch(RSVP_FORM.action, { method: 'POST', mode: 'no-cors', body });
       }
+      $('rsvpCode').textContent = code;
       $('rsvpForm').hidden = true; $('rsvpDone').hidden = false;
     } catch (e) {
       $('rsvpError').textContent = 'That didn\'t send — please check your connection and try again.'; $('rsvpError').hidden = false;
