@@ -3,8 +3,9 @@
 // Wedding date and time for the countdown, e.g. '2027-04-24T14:00:00+01:00'. Leave '' to show [00].
 const WEDDING_DATE = '';
 
-// Featured landscape photo under the countdown, e.g. 'photos/feature.jpg'. Leave '' for the placeholder.
-const FEATURE_PHOTO = '';
+// Two snapshots beside the welcome note under the countdown (shown in black and white),
+// e.g. ['photos/note-1.jpg', 'photos/note-2.jpg']. Leave '' for a placeholder.
+const NOTE_PHOTOS = ['', ''];
 
 // Your logo (SVG), shown under the featured photo, e.g. 'logo.svg'. Leave '' to hide.
 const LOGO = '';

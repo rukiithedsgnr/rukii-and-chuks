@@ -30,7 +30,16 @@ function tickCountdown() {
 tickCountdown(); setInterval(tickCountdown, 30000);
 
 // Featured photo + logo
-if ($('featurePhoto') && FEATURE_PHOTO) $('featurePhoto').innerHTML = `<img src="${esc(FEATURE_PHOTO)}" alt="Rukii and Chuks" style="width:100%;height:100%;object-fit:cover;display:block">`;
+if ($('notePhotos')) {
+  const looks = [
+    'width:78%;align-self:flex-start;transform:rotate(-3deg)',
+    'width:66%;align-self:flex-end;transform:rotate(2.5deg);margin-top:-28px;margin-right:6%'
+  ];
+  $('notePhotos').innerHTML = NOTE_PHOTOS.slice(0, 2).map((src, i) => `<figure style="margin:0;${looks[i]};background:#FFFFFF;padding:12px 12px 14px;box-shadow:0 10px 28px rgba(74,21,33,0.16)">
+<div style="aspect-ratio:4 / 3;background:#F6D6D6;display:flex;align-items:center;justify-content:center;overflow:hidden">${src
+  ? `<img src="${esc(src)}" alt="Rukii and Chuks" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)">`
+  : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7A2C3A">[Photo ${i + 1}]</span>`}</div></figure>`).join('');
+}
 if ($('logoSlot') && LOGO) { $('logoSlot').innerHTML = `<img src="${esc(LOGO)}" alt="Rukii and Chuks" style="width:min(220px,50vw);height:auto;display:block">`; $('logoSlot').hidden = false; }
 
 // Shared album
