@@ -257,7 +257,23 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   if (welcome && !store.get('opened')) {
     welcome.hidden = false;
     document.body.style.overflow = 'hidden';
-    $('openStory').focus();
+    const env = $('env'), seal = $('envSeal');
+    if (env && seal) {
+      seal.focus();
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      seal.onclick = () => {
+        if (env.classList.contains('open')) return;
+        env.classList.add('open');
+        play();
+        setTimeout(() => {
+          welcome.classList.add('opened');
+          window.dispatchEvent(new Event('resize'));
+          $('openStory').focus({ preventScroll: true });
+        }, still ? 0 : 1750);
+      };
+    } else {
+      $('openStory').focus();
+    }
     $('openStory').onclick = () => {
       store.set('opened', '1');
       play();
@@ -296,6 +312,10 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
 (() => {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
+
+  // "Rukii & Chuks" writes itself in ink, then fills in
+  const ink = document.querySelector('#top h1');
+  if (ink) { ink.style.color = 'transparent'; ink.classList.add('inkName'); }
 
   // Welcome note: photos slide in from each side
   document.querySelectorAll('#notePhotos figure').forEach((f, i) => f.classList.add(i % 2 ? 'slideR' : 'slideL'));
@@ -347,6 +367,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
     io.unobserve(e.target);
   }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   const start = () => {
+    if (ink) setTimeout(() => ink.classList.add('go'), 250);
     document.querySelectorAll('.rv, .typed, .words').forEach((el) => io.observe(el));
     const photos = document.getElementById('notePhotos');
     if (photos) io.observe(photos);
@@ -371,6 +392,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   } catch (e) {}
   if (!name) return;
   if ($('inviteDear')) { $('inviteDear').textContent = 'Dear ' + name + ','; $('inviteDear').hidden = false; }
+  if ($('envTo')) $('envTo').textContent = 'For ' + name;
   if ($('rsvpName') && !$('rsvpName').value) $('rsvpName').value = name;
 })();
 
@@ -497,4 +519,175 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   // celebrate an RSVP
   const done = document.getElementById('rsvpDone');
   if (done) new MutationObserver(() => { if (!done.hidden) window.petalShower(60); }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
+
+// ---------- Scratch to reveal the wedding date ----------
+(() => {
+  const wrap = document.getElementById('heroDate');
+  if (!wrap) return;
+  const txt = wrap.querySelector('.scratchText');
+  if (typeof DATE_TEXT !== 'undefined' && DATE_TEXT) txt.textContent = DATE_TEXT;
+  const KEY = 'dateRevealed:' + txt.textContent;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  let canvas = null, done = false;
+  const build = () => {
+    if (done) return;
+    if (canvas) canvas.remove();
+    const r = wrap.getBoundingClientRect();
+    if (!r.width) return;
+    const padX = 10, padY = 4, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = r.width + padX * 2, h = r.height + padY * 2;
+    canvas = document.createElement('canvas');
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    Object.assign(canvas.style, { left: -padX + 'px', top: -padY + 'px', width: w + 'px', height: h + 'px' });
+    canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#C98A8F'); g.addColorStop(0.35, '#F3CBCE'); g.addColorStop(0.55, '#FBE8E6'); g.addColorStop(0.8, '#E2A9AE'); g.addColorStop(1, '#B97378');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < w * h / 90; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${(Math.random() * 0.5 + 0.2).toFixed(2)})`;
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+    }
+    ctx.fillStyle = '#6E1F2E';
+    ctx.font = `600 ${Math.max(10, Math.min(13, h * 0.3))}px "DM Sans", sans-serif`;
+    try { ctx.letterSpacing = '3px'; } catch (e) {}
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('✦  SCRATCH TO REVEAL  ✦', w / 2, h / 2 + 1);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(26, h * 0.9);
+    let last = null, moves = 0;
+    const at = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    const cleared = () => {
+      const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let clear = 0, n = 0;
+      for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 40) clear++; }
+      return clear / n;
+    };
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      canvas.style.opacity = '0';
+      setTimeout(() => canvas && canvas.remove(), 750);
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      if (window.petalShower) window.petalShower(30);
+    };
+    canvas.addEventListener('pointerdown', (e) => { last = at(e); canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], ctx.lineWidth / 2, 0, 7); ctx.fill(); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!last) return;
+      const p = at(e);
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      last = p;
+      if (++moves % 6 === 0 && cleared() > 0.5) reveal();
+    });
+    const up = () => { last = null; if (!done && cleared() > 0.5) reveal(); };
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    canvas.tabIndex = 0;
+    canvas.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+    wrap.appendChild(canvas);
+  };
+  build();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
+})();
+
+
+// ---------- Journey map: Lagos to Port Harcourt, drawn as guests scroll ----------
+(() => {
+  const box = document.getElementById('routeMap');
+  if (!box) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  let layout = null, parts = null;
+  const svgEl = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (parent) parent.appendChild(el); return el; };
+  const text = (parent, x, y, str, attrs) => { const t = svgEl('text', Object.assign({ x, y }, attrs), parent); t.textContent = str; return t; };
+  const SERIF = "'Instrument Serif', serif", SANS = "'DM Sans', sans-serif";
+
+  const build = () => {
+    const narrow = box.clientWidth < 640;
+    if (layout === (narrow ? 'n' : 'w')) return;
+    layout = narrow ? 'n' : 'w';
+    box.innerHTML = '';
+    const W = narrow
+      ? { vb: '0 0 400 720', pts: [[70, 70], [100, 190], [60, 310], [100, 430], [60, 550], [80, 660]], city: 28, sub: 11, yr: 12, ttl: 21,
+          lagos: [36, 6, 'start'], ph: [36, 6, 'start'], km: [190, 372, 'start'], lab: () => [30, 0, 'start'], heart: [36, 44, 'start'] }
+      : { vb: '0 0 1000 440', pts: [[90, 250], [255, 115], [425, 325], [595, 115], [765, 325], [880, 225]], city: 32, sub: 12, yr: 13, ttl: 22,
+          lagos: [0, 50, 'middle'], ph: [0, -26, 'middle'], km: [425, 72, 'middle'], lab: (i) => (i % 2 ? [0, 44, 'middle'] : [0, -50, 'middle']), heart: [0, -94, 'middle'] };
+    const P = W.pts;
+    let d = `M${P[0][0]} ${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6}, ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6}, ${p2[0]} ${p2[1]}`;
+    }
+    const svg = svgEl('svg', { viewBox: W.vb, 'aria-hidden': 'true' }, box);
+    const defs = svgEl('defs', {}, svg);
+    const mask = svgEl('mask', { id: 'routeReveal', maskUnits: 'userSpaceOnUse' }, defs);
+    const base = svgEl('path', { d, fill: 'none', stroke: '#E2A9AE', 'stroke-width': 3, 'stroke-dasharray': '1 11', 'stroke-linecap': 'round' }, svg);
+    const len = base.getTotalLength();
+    const reveal = svgEl('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 14, 'stroke-dasharray': `${len} ${len}`, 'stroke-dashoffset': len }, mask);
+    svgEl('path', { d, fill: 'none', stroke: '#6E1F2E', 'stroke-width': 3.5, 'stroke-dasharray': '1 11', 'stroke-linecap': 'round', mask: 'url(#routeReveal)' }, svg);
+    const tAt = ([x, y]) => { let best = 0, bd = 1e9; for (let l = 0; l <= len; l += 2) { const q = base.getPointAtLength(l), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < bd) { bd = dd; best = l; } } return best / len; };
+
+    // the two cities
+    [['lagos', 'Lagos', 'Chuks', P[0]], ['ph', 'Port Harcourt', 'Rukii', P[P.length - 1]]].forEach(([k, name, who, [x, y]]) => {
+      const [dx, dy, anchor] = W[k];
+      svgEl('circle', { cx: x, cy: y, r: 11, fill: '#FFFFFF', stroke: '#6E1F2E', 'stroke-width': 2 }, svg);
+      svgEl('circle', { cx: x, cy: y, r: 4.5, fill: '#6E1F2E' }, svg);
+      const nameY = y + dy, subY = dy < 0 ? nameY - W.city - 4 : (narrow ? nameY - W.city + 2 : nameY + W.sub + 10);
+      text(svg, x + dx, nameY, name, { 'text-anchor': anchor, 'font-family': SERIF, 'font-size': W.city, fill: '#4A1521' });
+      text(svg, x + dx, subY, who.toUpperCase(), { 'text-anchor': anchor, 'font-family': SANS, 'font-size': W.sub, 'letter-spacing': 3, fill: '#8A3A48' });
+    });
+    text(svg, W.km[0], W.km[1], '~450 km apart', { 'text-anchor': W.km[2], 'font-family': SERIF, 'font-style': 'italic', 'font-size': W.ttl, fill: '#9C2F45' });
+
+    // milestones from the Our Story chapters, one on each bend
+    const stops = (typeof STORY !== 'undefined' ? STORY : []).slice(0, 4);
+    const ms = stops.map((c, i) => {
+      const [px, py] = P[i + 1], [dx, dy, anchor] = W.lab(i);
+      const g = svgEl('g', { class: 'ms' }, svg);
+      svgEl('circle', { cx: px, cy: py, r: 6, fill: '#9C2F45', stroke: '#FFFFFF', 'stroke-width': 2 }, g);
+      const yy = narrow ? py - 6 : py + dy;
+      text(g, px + dx, yy, c.year, { 'text-anchor': anchor, 'font-family': SANS, 'font-size': W.yr, 'letter-spacing': 3, fill: '#8A3A48' });
+      text(g, px + dx, yy + W.ttl + 2, c.title, { 'text-anchor': anchor, 'font-family': SERIF, 'font-style': 'italic', 'font-size': W.ttl, fill: '#4A1521' });
+      return { t: Math.max(0, tAt(P[i + 1]) - 0.01), g };
+    });
+
+    // the heart at the end of the line
+    const [hx, hy] = P[P.length - 1], [hdx, hdy, hanchor] = W.heart;
+    const last = (typeof STORY !== 'undefined' && STORY[4]) ? STORY[4] : { year: '2027', title: 'A new chapter' };
+    const heart = svgEl('g', { class: 'ms' }, svg);
+    const label = text(heart, hx + hdx + (hanchor === 'middle' ? 12 : 26), hy + hdy, `${last.year} · ${last.title}`, { 'text-anchor': hanchor, 'font-family': SERIF, 'font-style': 'italic', 'font-size': W.ttl, fill: '#9C2F45' });
+    const hxPos = hanchor === 'middle' ? hx + hdx - label.getComputedTextLength() / 2 - 4 : hx + hdx + 8;
+    svgEl('path', { transform: `translate(${hxPos} ${hy + hdy - 7})`, d: 'M0 9 C-6 4 -9 1 -9 -3 C-9 -6 -7 -8 -4.5 -8 C-2.6 -8 -1 -6.8 0 -5.4 C1 -6.8 2.6 -8 4.5 -8 C7 -8 9 -6 9 -3 C9 1 6 4 0 9 Z', fill: '#9C2F45' }, heart);
+    ms.push({ t: 0.99, g: heart });
+
+    // the paper plane that carries the story
+    const plane = svgEl('g', {}, svg);
+    svgEl('path', { d: 'M16 0 L-11 -11 L-5 0 L-11 11 Z', fill: '#6E1F2E', stroke: '#FFFFFF', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, plane);
+    svgEl('path', { d: 'M16 0 L-5 0', stroke: '#F6D6D6', 'stroke-width': 1.2 }, plane);
+    parts = { len, reveal, plane, base, ms };
+    paint();
+  };
+
+  const paint = () => {
+    if (!parts) return;
+    let p = 1;
+    if (!reduce) {
+      const r = box.getBoundingClientRect(), vh = window.innerHeight;
+      p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+    }
+    const { len, reveal, plane, base, ms } = parts;
+    reveal.setAttribute('stroke-dashoffset', len * (1 - p));
+    const at = Math.max(0.5, len * p), a = base.getPointAtLength(at), b = base.getPointAtLength(Math.min(len, at + 1)), c = base.getPointAtLength(Math.max(0, at - 1));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    plane.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})`);
+    plane.style.opacity = p >= 0.995 ? 0 : 1;
+    ms.forEach((m) => m.g.classList.toggle('on', p >= m.t));
+  };
+
+  build();
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; paint(); }); } }, { passive: true });
+  window.addEventListener('resize', () => { build(); paint(); });
 })();

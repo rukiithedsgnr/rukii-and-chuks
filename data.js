@@ -3,6 +3,10 @@
 // Wedding date and time for the countdown, e.g. '2027-04-24T14:00:00+01:00'. Leave '' to show [00].
 const WEDDING_DATE = '';
 
+// The date guests scratch to reveal on the homepage, written how you want it to read,
+// e.g. 'SATURDAY, 24 APRIL 2027'. Leave '' to show [WEDDING DATE].
+const DATE_TEXT = '';
+
 // Two snapshots beside the welcome note under the countdown (shown in black and white),
 // e.g. ['photos/note-1.jpg', 'photos/note-2.jpg']. Leave '' for a placeholder.
 const NOTE_PHOTOS = ['', ''];

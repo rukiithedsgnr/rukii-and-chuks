@@ -38,7 +38,7 @@
 <p class="fullNames" style="margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; font-size: clamp(11px, 1.3vw, 14px); letter-spacing: 0.24em; text-transform: uppercase; color: #7A2C3A"><span>Oghenerukevwe</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.7em; letter-spacing: 0; text-transform: none; color: #9C2F45">&amp;</span><span>Chukwudi</span></p>
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 3.4vw, 40px); font-style: italic; color: #6E1F2E">in A Chapter Called Us</p>
 <p aria-hidden="true" style="margin: 0; font-size: 18px; letter-spacing: 0.6em; color: #9C2F45">✦ ✦ ✦</p>
-<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 30px; color: #4A1521">[WEDDING DATE] · PORT HARCOURT</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 30px; color: #4A1521"><span id="heroDate" class="scratch"><span class="scratchText">[WEDDING DATE]</span></span> · PORT HARCOURT</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px">
 <a href="#contents" style="text-decoration: none; background: #6E1F2E; color: #FFFFFF; padding: 16px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">Begin reading</a>
 <a href="#rsvp" style="text-decoration: none; border: 1px solid #6E1F2E; color: #6E1F2E; padding: 16px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">RSVP</a>
@@ -168,6 +168,7 @@
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1; color: #4A1521">Our story, <span style="font-style: italic">counted</span></h2>
 <p style="margin: 16px auto 0; max-width: 520px; color: #5E3038">A long-distance love, told in a few small numbers.</p>
 </div>
+<div id="routeMap" aria-label="Our journey between Lagos and Port Harcourt" role="img"></div>
 <div id="numbersList" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px"></div>
 </div>
 </section>
@@ -308,14 +309,27 @@
 
 </div>
 <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome" hidden>
+<div class="envStage" id="envStage">
+<div class="env" id="env">
+<div class="envBack"></div>
+<div class="envLetter" aria-hidden="true"><span>A Chapter Called Us</span></div>
+<div class="envFront"></div>
+<div class="envFold"></div>
+<p class="envTo" id="envTo">For you</p>
+<div class="envFlap"></div>
+<button class="envSeal" id="envSeal" type="button" aria-label="Break the seal and open your invitation"><span aria-hidden="true">RC</span></button>
+</div>
+<p class="envHint">Tap the seal to open</p>
+</div>
+<div class="wcCard">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 32px; width: 100%; max-width: 1240px; box-sizing: border-box">
 <p id="inviteDear" hidden style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 4vw, 36px); color: #6E1F2E"></p>
 <p id="inviteLine" style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #7A2C3A">You are invited to read</p>
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(30px, 5vw, 44px); font-style: italic; color: #4A1521">A Chapter Called Us</p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 12vw, 200px); line-height: 0.95; letter-spacing: -0.01em; white-space: nowrap; color: #4A1521" data-fit>Rukii <span style="font-style: italic">&amp;</span> Chuks</h2>
-<div aria-hidden="true" style="width: 84px; height: 84px; border-radius: 50% 46% 52% 48% / 48% 52% 47% 53%; background: radial-gradient(circle at 35% 30%, #8A2A3C, #5A1424 70%); box-shadow: 0 3px 8px rgba(74, 21, 33, 0.35), inset 0 0 0 6px rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-family: 'Mrs Saint Delafield', cursive; font-size: 40px; line-height: 1; color: #FFFFFF; padding-top: 8px; box-sizing: border-box">RC</div>
 <button id="openStory" type="button" style="margin-top: 8px; background: #6E1F2E; color: #FFFFFF; border: 0; padding: 18px 40px; min-height: 48px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer">Open our story</button>
 <p style="margin: 0; font-size: 13px; color: #7A2C3A">Best with sound on ♪</p>
+</div>
 </div>
 </div>
 <script src="data.js"></script>
