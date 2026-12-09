@@ -11,7 +11,7 @@ const NOTE_PHOTOS = ['', ''];
 const LOGO = '';
 
 // Shared photo album (Google Photos, iCloud, Google Drive…). Paste the share link between the quotes.
-const ALBUM_URL = '';
+const ALBUM_URL = 'https://photos.app.goo.gl/5jNDY212jbhGDnFq6';
 
 // Background music (royalty-free). Leave '' to turn music off.
 const SONG = 'music/our-song.mp3';
