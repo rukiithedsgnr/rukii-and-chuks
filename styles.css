@@ -83,3 +83,5 @@ html.turning body{opacity:0}
 @keyframes petalFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--drift),calc(100vh + 80px),0)}}
 @keyframes petalSway{from{transform:rotate(var(--r0)) rotateY(0deg) translateX(-14px)}to{transform:rotate(var(--r1)) rotateY(180deg) translateX(14px)}}
 @media (prefers-reduced-motion: reduce){.petals{display:none}}
+
+@media (max-width: 640px){.fullNames{flex-direction:column;gap:2px!important}}
