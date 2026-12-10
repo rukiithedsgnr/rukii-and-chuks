@@ -6,7 +6,7 @@ const SERIF = "font-family:'Instrument Serif',serif;";
 // Contents
 const TOC = [
   ['#story', 'Prologue', 'Once upon a time'], ['#events', 'I', 'The Ceremonies'], ['#gallery', 'II', 'Illustrations'],
-  ['#quiz', 'III', 'The Characters'], ['#numbers', 'IV', 'By the Numbers'], ['#attire', 'V', 'The Wardrobe'],
+  ['#quiz', 'III', 'The Characters'], ['#numbers', 'IV', 'The Distance'], ['#attire', 'V', 'The Wardrobe'],
   ['#travel', 'VI', 'The Journey'], ['#songs', 'VII', 'The Soundtrack'], ['#wishes', 'VIII', 'Notes in the Margins'],
   ['#gifts', 'IX', 'The Next Chapter'], ['#rsvp', 'Epilogue', 'Will you be in our story?']
 ];
@@ -257,29 +257,23 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   if (welcome && !store.get('opened')) {
     welcome.hidden = false;
     document.body.style.overflow = 'hidden';
-    const env = $('env'), seal = $('envSeal');
-    if (env && seal) {
-      seal.focus();
-      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      seal.onclick = () => {
-        if (env.classList.contains('open')) return;
-        env.classList.add('open');
-        play();
-        setTimeout(() => {
-          welcome.classList.add('opened');
-          window.dispatchEvent(new Event('resize'));
-          $('openStory').focus({ preventScroll: true });
-        }, still ? 0 : 1750);
-      };
-    } else {
-      $('openStory').focus();
-    }
-    $('openStory').onclick = () => {
+    const env = $('env'), seal = $('envSeal'), logo = $('coverLogo');
+    if (logo && typeof LOGO !== 'undefined' && LOGO) logo.innerHTML = `<img src="${LOGO}" alt="">`;
+    seal.focus();
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    seal.onclick = () => {
+      if (env.classList.contains('open')) return;
       store.set('opened', '1');
+      env.classList.add('open');
       play();
-      welcome.classList.add('closing');
-      document.body.style.overflow = '';
-      setTimeout(() => { welcome.hidden = true; }, 700);
+      // envelope opens -> our logo appears -> the story begins
+      setTimeout(() => welcome.classList.add('logo'), still ? 0 : 950);
+      setTimeout(() => {
+        welcome.classList.add('closing');
+        document.body.style.overflow = '';
+        window.dispatchEvent(new Event('storyopen'));
+        setTimeout(() => { welcome.hidden = true; }, 700);
+      }, still ? 1200 : 3300);
     };
   } else if (store.get('songOn') === '1') {
     play(); // continues on the next page where browsers allow; otherwise the button shows paused
@@ -374,8 +368,8 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   };
   // Wait until the "Open our story" cover is gone, so nothing animates unseen behind it
   const cover = document.getElementById('welcome');
-  if (cover && !cover.hidden && document.getElementById('openStory')) {
-    document.getElementById('openStory').addEventListener('click', () => setTimeout(start, 650));
+  if (cover && !cover.hidden) {
+    window.addEventListener('storyopen', () => setTimeout(start, 350), { once: true });
   } else {
     start();
   }
@@ -512,8 +506,8 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   window.petalShower = (n = 40) => { for (let i = 0; i < n; i++) make({ fast: true, delay: rnd(0, 2.5) }); };
 
   const cover = document.getElementById('welcome');
-  if (cover && !cover.hidden && document.getElementById('openStory')) {
-    document.getElementById('openStory').addEventListener('click', () => setTimeout(() => { startAmbient(); window.petalShower(24); }, 500));
+  if (cover && !cover.hidden) {
+    window.addEventListener('storyopen', () => setTimeout(() => { startAmbient(); window.petalShower(24); }, 200), { once: true });
   } else startAmbient();
 
   // celebrate an RSVP

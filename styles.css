@@ -90,7 +90,7 @@ html.turning body{opacity:0}
 .envStage{display:flex;flex-direction:column;align-items:center;gap:32px;transition:opacity .7s ease,transform .9s cubic-bezier(.5,0,.2,1)}
 .env{position:relative;width:min(520px,84vw);aspect-ratio:1.55;perspective:1400px;filter:drop-shadow(0 18px 28px rgba(74,21,33,.24))}
 .envBack{position:absolute;inset:0;background:#4A1521;border-radius:6px}
-.envLetter{position:absolute;left:6%;right:6%;top:5%;height:90%;z-index:1;background:#FFFFFF;border-radius:3px;box-shadow:inset 0 0 0 8px #FFFFFF,inset 0 0 0 9px #E9C4C6;display:flex;justify-content:center;padding-top:10%;box-sizing:border-box;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) .5s}
+.envLetter{position:absolute;left:6%;right:6%;top:5%;height:90%;z-index:1;background:#FFFFFF;border-radius:3px;box-shadow:inset 0 0 0 8px #FFFFFF,inset 0 0 0 9px #E9C4C6;display:flex;justify-content:center;padding-top:10%;box-sizing:border-box;transition:transform 1s cubic-bezier(.3,.7,.2,1) .3s}
 .envLetter span{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(16px,3.4vw,24px);color:#6E1F2E}
 .envFront{position:absolute;inset:0;z-index:2;background:#6E1F2E;border-radius:6px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
 .envFold{position:absolute;inset:0;z-index:2;background:#62192A;border-radius:0 0 6px 6px;clip-path:polygon(0 100%,50% 48%,100% 100%)}
@@ -104,10 +104,7 @@ html.turning body{opacity:0}
 .env.open .envSeal{animation:none;transform:translate(-50%,-50%) scale(1.5) rotate(-12deg);opacity:0;pointer-events:none}
 .env.open .envLetter{transform:translateY(-58%)}
 .env.open + .envHint{opacity:0}
-.wcCard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .8s ease .15s,transform 1s cubic-bezier(.2,.7,.2,1) .15s,visibility 0s .15s}
-#welcome.opened .envStage{opacity:0;transform:translateY(40vh) scale(.92);pointer-events:none}
-#welcome.opened .wcCard{opacity:1;visibility:visible;transform:none}
-@media (prefers-reduced-motion: reduce){.envStage,.wcCard,.envFlap,.envLetter,.envSeal{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion: reduce){.wcLogo,.wcLogo .wcMono,.envStage,.envFlap,.envLetter,.envSeal{transition:none!important;animation:none!important}}
 
 /* ---------- Names write themselves in ink ---------- */
 .inkName{-webkit-text-stroke:1.2px #6E1F2E;-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -131,3 +128,19 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 a,button,select,summary,label,[role=button],.copyBtn,#lightbox,#galleryList figure{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 24 C6 18 3 14 3 9.5 C3 6.4 5.4 4 8.4 4 C10.6 4 12.6 5.3 14 7.2 C15.4 5.3 17.4 4 19.6 4 C22.6 4 25 6.4 25 9.5 C25 14 22 18 14 24 Z' fill='%236E1F2E' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14,pointer!important}
 input,textarea{cursor:text!important}
 }
+
+/* Cover: invitation line, sound note, then the logo moment */
+.envInvite{margin:0;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#7A2C3A;text-align:center;line-height:2}
+.envInvite em{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(26px,4.6vw,36px);letter-spacing:0;text-transform:none;color:#4A1521;line-height:1.2}
+.envFoot{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.envSound{margin:0;font-size:13px;color:#7A2C3A;transition:opacity .3s}
+.env.open ~ .envFoot{opacity:0;transition:opacity .3s}
+.wcLogo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility 0s .9s}
+.wcLogo img{width:min(320px,62vw);height:auto}
+.wcMono{font-family:'Pinyon Script',cursive;font-size:clamp(96px,22vw,170px);line-height:1;color:#6E1F2E;padding:0 .1em}
+.wcMono span{font-size:.62em;margin:0 .04em}
+.wcSub{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(20px,3.6vw,28px);color:#7A2C3A}
+#welcome.logo .envStage{opacity:0;transform:scale(.94);pointer-events:none}
+#welcome.logo .wcLogo{opacity:1;visibility:visible;transition:opacity .9s ease .25s,visibility 0s}
+#welcome.logo .wcLogo > *{animation:logoGlow 1.8s ease-in-out .3s both}
+@keyframes logoGlow{0%{opacity:0;transform:scale(.96);filter:blur(4px)}45%{opacity:1;transform:scale(1);filter:blur(0)}65%{opacity:.55}85%,100%{opacity:1}}
