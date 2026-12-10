@@ -12,7 +12,7 @@ const DATE_TEXT = '';
 const NOTE_PHOTOS = ['', ''];
 
 // Your logo (SVG), shown under the featured photo, e.g. 'logo.svg'. Leave '' to hide.
-const LOGO = '';
+const LOGO = 'logo.svg';
 
 // Shared photo album (Google Photos, iCloud, Google Drive…). Paste the share link between the quotes.
 const ALBUM_URL = 'https://photos.app.goo.gl/5jNDY212jbhGDnFq6';
