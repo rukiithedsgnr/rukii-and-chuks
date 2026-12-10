@@ -90,7 +90,7 @@ const WISHES = [
   ['[A wish or piece of advice from a guest.]', '[Guest name]']
 ];
 
-// ===== Wish list (wishlist.html) =====
+// ===== Registry (registry.html) =====
 // Your thank-you voice note for gifters, e.g. 'voice/thank-you.m4a'. Leave '' to show "coming soon".
 const THANK_YOU_AUDIO = '';
 

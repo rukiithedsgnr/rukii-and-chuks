@@ -156,7 +156,7 @@ if ($('wishesList')) {
 <figcaption style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7A2C3A">— ${esc(f)}</figcaption></figure>`).join('');
 }
 
-// Wish list — a gift shows as Gifted only when you set gifted: true in data.js (after confirming payment)
+// Registry — a gift shows as Gifted only when you set gifted: true in data.js (after confirming payment)
 const payLines = () => `<div style="background:#FCEEEE;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
 <p style="margin:0;font-size:13px;color:#5E3038">${esc(PAYMENT.bank)} · ${esc(PAYMENT.accountName)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><p style="margin:0;${SERIF}font-size:30px;letter-spacing:0.06em">${esc(PAYMENT.accountNumber)}</p>
@@ -418,7 +418,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
 // ---------- Page turns between pages + reading ribbon ----------
 (() => {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const titles = { 'index.html': 'A Chapter Called Us', '': 'A Chapter Called Us', 'story.html': 'Prologue · Our Story', 'gallery.html': 'Chapter II · Illustrations', 'wishlist.html': 'Chapter IX · Our Wish List' };
+  const titles = { 'index.html': 'A Chapter Called Us', '': 'A Chapter Called Us', 'story.html': 'Prologue · Our Story', 'gallery.html': 'Chapter II · Illustrations', 'registry.html': 'Chapter IX · Our Registry' };
   const sheet = document.createElement('div');
   sheet.className = 'pageTurn'; sheet.setAttribute('aria-hidden', 'true');
   sheet.innerHTML = '<div class="leaf"><p class="leafTitle"></p></div>';

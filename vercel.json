@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/wishlist.html", "destination": "/registry.html", "permanent": true },
+    { "source": "/wishlist", "destination": "/registry.html", "permanent": true }
+  ]
+}
