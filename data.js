@@ -79,9 +79,9 @@ const NUMBERS = [
 // Photos — [caption, file]. Put photos in the "photos" folder, e.g. ['Where it began', 'photos/01.jpg'].
 // The first 4 also appear on the home page.
 const GALLERY = [
-  ['Just us', 'photos/just-us.jpg'], ['[Where it began]', ''], ['[The proposal]', ''], ['[Sunday best]', ''],
+  ['Just us', 'photos/just-us.jpg'], ['Two Blessings, one story', 'photos/two-blessings.jpg'], ['The proposal — under the blossoms', 'photos/the-proposal.jpg'], ['[Where it began]', ''], ['[Sunday best]', ''],
   ['[The yes]', ''], ['[Forever starts here]', ''],
-  ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', '']
+  ['[Caption]', ''], ['[Caption]', ''], ['[Caption]', '']
 ];
 
 const WISHES = [
