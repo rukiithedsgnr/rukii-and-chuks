@@ -132,7 +132,11 @@ if ($('galleryList')) {
   const limit = Number($('galleryList').dataset.limit) || GALLERY.length;
   const tiles = ['#8A3A48', '#7A2C3A', '#9A4A58'];
   $('galleryList').innerHTML = GALLERY.slice(0, limit).map(([cap, src], i) => {
-    const inner = src
+    const isVid = /\.(mp4|webm|mov)$/i.test(src || '');
+    const poster = isVid ? src.replace(/\.[^.]+$/, '-poster.jpg') : '';
+    const inner = src && isVid
+      ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" data-video="1" aria-label="Play video: ${esc(cap)}" style="all:unset;cursor:pointer;width:100%;height:100%;display:block;position:relative"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="playBadge" aria-hidden="true"></span></button>`
+      : src
       ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" aria-label="Open photo: ${esc(cap)}" style="all:unset;cursor:zoom-in;width:100%;height:100%;display:block"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>`
       : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#F6D6D6">[Photo]</span>`;
     return `<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
@@ -140,9 +144,25 @@ if ($('galleryList')) {
 <figcaption style="${SERIF}font-size:22px;font-style:italic;color:#FFFFFF">${esc(cap)}</figcaption></figure>`;
   }).join('');
   if ($('lightbox')) {
-    const open = (src, cap) => { $('lbImg').src = src; $('lbImg').alt = cap; $('lbCap').textContent = cap; $('lightbox').hidden = false; $('lbClose').focus(); };
-    const close = () => { $('lightbox').hidden = true; $('lbImg').src = ''; };
-    $('galleryList').querySelectorAll('button[data-src]').forEach((b) => b.onclick = () => open(b.dataset.src, b.dataset.cap));
+    const vid = $('lbVid');
+    let musicWas = null;
+    const open = (src, cap, isVid) => {
+      $('lbCap').textContent = cap;
+      $('lbImg').hidden = !!isVid;
+      if (vid) vid.hidden = !isVid;
+      if (isVid && vid) {
+        vid.src = src; vid.poster = src.replace(/\.[^.]+$/, '-poster.jpg');
+        if (window.bgMusic && !window.bgMusic.paused) { musicWas = window.bgMusic.volume; window.bgMusic.volume = 0.08; }
+        vid.play().catch(() => {});
+      } else { $('lbImg').src = src; $('lbImg').alt = cap; }
+      $('lightbox').hidden = false; $('lbClose').focus();
+    };
+    const close = () => {
+      $('lightbox').hidden = true; $('lbImg').src = '';
+      if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+      if (musicWas !== null && window.bgMusic) { window.bgMusic.volume = musicWas; musicWas = null; }
+    };
+    $('galleryList').querySelectorAll('button[data-src]').forEach((b) => b.onclick = () => open(b.dataset.src, b.dataset.cap, b.dataset.video === '1'));
     $('lbClose').onclick = close;
     $('lightbox').onclick = (e) => { if (e.target === $('lightbox')) close(); };
     $('lightbox').onkeydown = (e) => { if (e.key === 'Escape') close(); };
