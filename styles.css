@@ -155,28 +155,8 @@ input,textarea{cursor:text!important}
 
 /* ---------- Cherry blossoms ---------- */
 .sk .skIn{transform-box:fill-box;transform-origin:center}
-/* hero branches */
-#top.hasBranches{position:relative;overflow:hidden}
-#top.hasBranches > div:not(.heroBranch){position:relative;z-index:1}
-.heroBranch{position:absolute;top:0;width:min(520px,36vw);pointer-events:none;z-index:0}
-.heroBranchL{left:0}
-.heroBranchR{right:0;transform:scaleX(-1)}
-.heroBranch svg{display:block;width:100%;height:auto;overflow:visible}
-.heroBranch .stem{stroke-dasharray:600;stroke-dashoffset:600}
-.heroBranch .sk .skIn{transform:scale(0);opacity:0}
-#top.bloom .heroBranch .stem{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.3,1) calc(var(--i) * .12s)}
-#top.bloom .heroBranch .sk .skIn{transform:scale(1);opacity:1;transition:transform .9s cubic-bezier(.3,1.4,.5,1) calc(1.1s + var(--k) * .16s),opacity .5s ease calc(1.1s + var(--k) * .16s)}
-@media (max-width:700px){.heroBranch{width:42vw}}
-/* growing branch */
-.growBranch{position:absolute;left:0;z-index:5;pointer-events:none}
-.growBranch svg{display:block;overflow:visible}
-.growBranch .gbStem{transition:stroke-dashoffset .35s ease-out}
-.growBranch .gbMark{opacity:0;transition:opacity .5s ease}
-.growBranch .gbMark .skIn{transform:scale(.2) rotate(-40deg);transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
-.growBranch .gbMark.on{opacity:1}
-.growBranch .gbMark.on .skIn{transform:none}
 /* countdown tree */
 #bloomTree svg{display:block;width:100%;height:auto;overflow:visible}
 #bloomTree .sk .skIn{transform:scale(0);opacity:0}
 #bloomTree.bloom .sk .skIn{transform:scale(1);opacity:1;transition:transform .7s cubic-bezier(.3,1.5,.5,1) calc(var(--k) * .05s),opacity .4s ease calc(var(--k) * .05s)}
-@media (prefers-reduced-motion: reduce){.heroBranch .stem,.heroBranch .sk .skIn,#bloomTree .sk .skIn,.growBranch .gbMark .skIn{transition:none!important}}
+@media (prefers-reduced-motion: reduce){#bloomTree .sk .skIn{transition:none!important}}
