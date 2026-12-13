@@ -488,7 +488,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
 (() => {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
-  const colours = ['#6E1F2E', '#8A2A3C', '#F4C2C9', '#F8D3D8', '#F6D6D6', '#EBA9B4', '#FFFFFF'];
+  const colours = ['#F8D3D8', '#F4C2C9', '#F9E1E4', '#F6D6D6', '#EBA9B4', '#FFFFFF', '#E39AA8', '#F8D3D8', '#8A2A3C'];
   const layer = document.createElement('div');
   layer.className = 'petals'; layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
@@ -498,7 +498,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
     p.className = 'petal';
     const set = (k, v) => p.style.setProperty(k, v);
     set('--x', rnd(-5, 100) + 'vw');
-    set('--s', rnd(9, 17) + 'px');
+    set('--s', rnd(11, 19) + 'px');
     set('--c', colours[Math.floor(Math.random() * colours.length)]);
     set('--o', rnd(0.55, 0.95).toFixed(2));
     set('--d', (opts.fast ? rnd(5, 8) : rnd(11, 19)).toFixed(1) + 's');
@@ -704,4 +704,173 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   let ticking = false;
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; paint(); }); } }, { passive: true });
   window.addEventListener('resize', () => { build(); paint(); });
+})();
+
+
+// ---------- Cherry blossoms: one drawing, used by the hero branches, the growing branch and the countdown tree ----------
+function sakura(x, y, r, rot, o) {
+  o = o || {};
+  const fill = o.fill || '#F8D3D8', line = o.line || '#6E1F2E', heart = o.heart || '#9C2F45', w = o.w || 0.9;
+  const p = `M0 0 C ${-r * .58} ${-r * .18}, ${-r * .66} ${-r * .86}, ${-r * .24} ${-r}, L 0 ${-r * .8} L ${r * .24} ${-r} C ${r * .66} ${-r * .86}, ${r * .58} ${-r * .18}, 0 0 Z`;
+  let s = `<g class="${o.cls || 'sk'}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot || 0).toFixed(0)})"><g class="skIn">`;
+  for (let i = 0; i < 5; i++) s += `<path d="${p}" transform="rotate(${i * 72})" fill="${fill}" stroke="${line}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 7; i++) {
+    const a = (i * 51.4 + 10) * Math.PI / 180, l = r * (0.34 + (i % 2) * 0.08);
+    s += `<line x1="0" y1="0" x2="${(Math.cos(a) * l).toFixed(1)}" y2="${(Math.sin(a) * l).toFixed(1)}" stroke="${heart}" stroke-width="${w * .7}"/><circle cx="${(Math.cos(a) * l).toFixed(1)}" cy="${(Math.sin(a) * l).toFixed(1)}" r="${(r * .06 + .5).toFixed(1)}" fill="${heart}"/>`;
+  }
+  s += `<circle r="${(r * .14).toFixed(1)}" fill="${heart}"/></g></g>`;
+  return s;
+}
+function sakuraBud(x, y, r, rot, o) {
+  o = o || {};
+  return `<g class="${o.cls || 'sk'}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot || 0).toFixed(0)})"><g class="skIn"><path d="M0 0 C ${-r * .7} ${-r * .5}, ${-r * .45} ${-r * 1.5}, 0 ${-r * 1.7} C ${r * .45} ${-r * 1.5}, ${r * .7} ${-r * .5}, 0 0 Z" fill="${o.fill || '#F4C2C9'}" stroke="${o.line || '#6E1F2E'}" stroke-width="${o.w || .9}"/><path d="M0 0 L ${-r * .45} ${-r * .55} M0 0 L ${r * .45} ${-r * .55}" stroke="${o.line || '#6E1F2E'}" stroke-width="${(o.w || .9) * .9}" stroke-linecap="round"/></g></g>`;
+}
+
+
+// ---------- Hero: engraved blossom branches reaching in from the top corners ----------
+(() => {
+  const hero = document.getElementById('top');
+  if (!hero) return;
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stems = [
+    ['M -20 34 C 90 40, 170 70, 250 96 S 400 142, 482 178', 2.4],
+    ['M 118 52 C 140 30, 165 18, 192 14', 1.5],
+    ['M 205 82 C 228 112, 246 150, 254 188', 1.5],
+    ['M 318 120 C 336 100, 352 86, 370 74', 1.4],
+    ['M 402 150 C 416 168, 424 190, 430 212', 1.3],
+    ['M 58 37 C 64 55, 67 72, 70 92', 1.2],
+    ['M 150 60 C 160 74, 166 84, 168 98', 1]
+  ];
+  const flowers = [[192, 14, 19, 8], [254, 190, 17, -20], [370, 74, 18, 30], [430, 214, 14, 12], [482, 178, 16, -8], [70, 94, 14, 40], [298, 112, 12, 0], [168, 100, 11, 22]];
+  const buds = [[120, 48, 6, -60], [236, 124, 5, -150], [352, 88, 5, 40], [446, 166, 5, 110], [30, 34, 5, -95]];
+  const build = (mirror) => {
+    let s = `<svg viewBox="-20 -10 520 250" aria-hidden="true">`;
+    stems.forEach(([d, w], i) => { s += `<path class="stem" d="${d}" fill="none" stroke="#6E1F2E" stroke-width="${w}" stroke-linecap="round" style="--i:${i}"/>`; });
+    // engraved hatch on the main branch
+    buds.forEach(([x, y, r, rot], i) => { s += sakuraBud(x, y, r, rot, { cls: 'sk', w: .8 }).replace('class="sk"', `class="sk" style="--k:${i + 2}"`); });
+    flowers.forEach(([x, y, r, rot], i) => { s += sakura(x, y, r, rot + (mirror ? 17 : 0), { fill: i % 3 === 1 ? '#FBE8E6' : '#F8D3D8', w: .9 }).replace('class="sk"', `class="sk" style="--k:${i}"`); });
+    return s + '</svg>';
+  };
+  ['L', 'R'].forEach((side) => {
+    const el = document.createElement('div');
+    el.className = 'heroBranch heroBranch' + side;
+    el.innerHTML = build(side === 'R');
+    hero.prepend(el);
+  });
+  hero.classList.add('hasBranches');
+  const bloom = () => hero.classList.add('bloom');
+  const cover = document.getElementById('welcome');
+  if (still) bloom();
+  else if (cover && !cover.hidden) window.addEventListener('storyopen', () => setTimeout(bloom, 300), { once: true });
+  else setTimeout(bloom, 300);
+})();
+
+
+// ---------- A branch that grows down the page as guests read, a blossom opening at each chapter ----------
+(() => {
+  const start = document.getElementById('top'), end = document.getElementById('rsvp');
+  if (!start || !end) return;
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chapters = ['welcomeNote', 'contents', 'story', 'events', 'gallery', 'quiz', 'numbers', 'attire', 'travel', 'songs', 'wishes', 'gifts', 'rsvp'].map((id) => document.getElementById(id)).filter(Boolean);
+  const box = document.createElement('div');
+  box.className = 'growBranch'; box.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(box);
+  let parts = null;
+  const NS = 'http://www.w3.org/2000/svg';
+  const build = () => {
+    const sy = window.scrollY;
+    const top = start.getBoundingClientRect().bottom + sy, bottom = end.getBoundingClientRect().top + sy + 140;
+    const H = Math.max(400, bottom - top), narrow = window.innerWidth < 700;
+    const x0 = narrow ? 13 : 30, amp = narrow ? 7 : 14, W = narrow ? 44 : 90;
+    Object.assign(box.style, { top: top + 'px', height: H + 'px', width: W + 'px' });
+    const pts = [];
+    for (let y = 0, i = 0; y <= H; y += 220, i++) pts.push([x0 + (i % 2 ? amp : -amp * .4), y]);
+    pts.push([x0, H]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6}, ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6}, ${p2[0]} ${p2[1]}`;
+    }
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="gbStem" d="${d}" fill="none" stroke="#C98A8F" stroke-width="${narrow ? 1.4 : 2}" stroke-linecap="round"/><g class="gbBits"></g></svg>`;
+    const path = box.querySelector('.gbStem'), len = path.getTotalLength();
+    // y -> length lookup
+    const table = [];
+    for (let l = 0; l <= len; l += 6) table.push([path.getPointAtLength(l).y, l]);
+    const lenAt = (y) => { for (const [ty, l] of table) if (ty >= y) return l; return len; };
+    path.style.strokeDasharray = `${len} ${len}`;
+    let bits = '';
+    const marks = [];
+    chapters.forEach((sec, i) => {
+      const y = sec.getBoundingClientRect().top + sy - top + (narrow ? 34 : 56);
+      if (y < 0 || y > H) return;
+      const l = lenAt(y), q = path.getPointAtLength(l), side = narrow ? 1 : (i % 2 ? 1 : -1), r = narrow ? 8 : 12;
+      const tx = q.x + side * (narrow ? 8 : 16), ty = q.y + (narrow ? 4 : 8);
+      bits += `<g class="gbMark" data-l="${l.toFixed(0)}"><path d="M ${q.x.toFixed(1)} ${q.y.toFixed(1)} Q ${(q.x + side * 6).toFixed(1)} ${(q.y + 2).toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="#C98A8F" stroke-width="1" fill="none"/>${sakura(tx, ty, r, i * 23, { fill: i % 2 ? '#FBE8E6' : '#F8D3D8', line: '#B9737B', heart: '#9C2F45', w: .8, cls: 'sk' })}</g>`;
+      // a bud a little further down
+      const lb = Math.min(len, l + 110), b = path.getPointAtLength(lb);
+      bits += `<g class="gbMark" data-l="${lb.toFixed(0)}">${sakuraBud(b.x - side * 4, b.y, narrow ? 3.5 : 5, side * 120, { fill: '#F4C2C9', line: '#B9737B', w: .7, cls: 'sk' })}</g>`;
+    });
+    box.querySelector('.gbBits').innerHTML = bits;
+    parts = { path, len, lenAt, top, H, marks: [...box.querySelectorAll('.gbMark')].map((g) => [g, +g.dataset.l]) };
+    paint();
+  };
+  const paint = () => {
+    if (!parts) return;
+    const { path, len, lenAt, top, marks } = parts;
+    const reach = still ? len : lenAt(window.scrollY + window.innerHeight * 0.72 - top);
+    path.style.strokeDashoffset = Math.max(0, len - reach);
+    marks.forEach(([g, l]) => g.classList.toggle('on', reach >= l));
+  };
+  let tick = false;
+  window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; paint(); }); } }, { passive: true });
+  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(build, 250); };
+  window.addEventListener('resize', rebuild);
+  window.addEventListener('load', rebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  if (window.ResizeObserver) new ResizeObserver(rebuild).observe(document.body);
+  build();
+})();
+
+
+// ---------- Countdown tree: bare branches that fill with blossoms as the wedding draws near ----------
+(() => {
+  const box = document.getElementById('bloomTree');
+  if (!box) return;
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const lines = [], slots = [];
+  const grow = (x, y, ang, len, w, depth) => {
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    const bend = (rand() - .5) * len * .35;
+    const cx = (x + x2) / 2 + Math.cos(ang + Math.PI / 2) * bend, cy = (y + y2) / 2 + Math.sin(ang + Math.PI / 2) * bend;
+    lines.push(`<path d="M ${x.toFixed(1)} ${y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#F3D9D3" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round"/>`);
+    if (depth === 0) { slots.push([x2, y2]); return; }
+    if (depth <= 2) slots.push([(x + x2) / 2 + (rand() - .5) * 6, (y + y2) / 2 + (rand() - .5) * 6]);
+    const n = depth > 3 ? 2 : (rand() > .35 ? 3 : 2);
+    for (let i = 0; i < n; i++) {
+      const spread = n === 2 ? (i ? .42 : -.42) : (i - 1) * .55;
+      grow(x2, y2, ang + spread + (rand() - .5) * .3, len * (.7 + rand() * .12), w * .66, depth - 1);
+    }
+  };
+  grow(150, 252, -Math.PI / 2 + .03, 62, 7, 5);
+  // the order blossoms appear in: shuffle, so the tree fills evenly
+  const order = slots.map((s, i) => [rand(), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
+  const START = new Date('2026-12-11T19:00:00+01:00').getTime(); // the night he asked
+  const end = (typeof WEDDING_DATE !== 'undefined' && WEDDING_DATE) ? new Date(WEDDING_DATE).getTime() : NaN;
+  let frac = isNaN(end) ? 0.14 : (Date.now() - START) / (end - START);
+  frac = Math.max(0.06, Math.min(1, frac));
+  const open = Math.round(slots.length * frac);
+  let fl = '';
+  order.forEach((idx, k) => {
+    const [x, y] = slots[idx];
+    if (k < open) fl += sakura(x, y, 7 + rand() * 3, rand() * 72, { fill: k % 3 ? '#F8D3D8' : '#FFFFFF', line: '#4A1521', heart: '#9C2F45', w: .7 }).replace('class="sk"', `class="sk" style="--k:${k}"`);
+    else fl += sakuraBud(x, y, 2.6, rand() * 360, { fill: '#C98A8F', line: '#F3D9D3', w: .5 }).replace('class="sk"', `class="sk bud" style="--k:${k}"`);
+  });
+  box.innerHTML = `<svg viewBox="40 20 220 240" aria-hidden="true">${lines.join('')}<path d="M 112 252 Q 150 246 188 252" stroke="#F3D9D3" stroke-width="1.2" fill="none"/>${fl}</svg>`;
+  const cap = document.getElementById('bloomCap');
+  if (cap) cap.textContent = frac >= 1 ? 'In full bloom — today we say I do.' : 'Our tree blooms a little more each day until we say I do.';
+  if (still) { box.classList.add('bloom'); return; }
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { box.classList.add('bloom'); io.disconnect(); } }, { threshold: .35 });
+  io.observe(box);
 })();
