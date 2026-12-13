@@ -543,7 +543,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
   const txt = wrap.querySelector('.scratchText');
   if (typeof DATE_TEXT !== 'undefined' && DATE_TEXT) txt.textContent = DATE_TEXT;
   const KEY = 'dateRevealed:' + txt.textContent;
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   let canvas = null, done = false;
   const build = () => {
     if (done) return;
@@ -585,7 +585,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
       done = true;
       canvas.style.opacity = '0';
       setTimeout(() => canvas && canvas.remove(), 750);
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
       if (window.petalShower) window.petalShower(30);
     };
     canvas.addEventListener('pointerdown', (e) => { last = at(e); canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], ctx.lineWidth / 2, 0, 7); ctx.fill(); });
