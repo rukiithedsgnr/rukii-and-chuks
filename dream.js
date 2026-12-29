@@ -10,28 +10,35 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el=(c,p)=>{const e=document.createElement('div');e.className=c;p.append(e);return e};
 const loads=[], pic=(n,p)=>{const i=new Image();i.src=`dream/${n}.webp`;i.alt='';p.append(i);loads.push(i.decode().catch(()=>{}));return i};
 
-/* THE SCENES. x,y = where the foot of a thing stands (share of the screen), w = width, near = distance from the camera (1 = the couple).
+/* THE ROAD, traced from the paintings: [down the picture, across the picture]. The couple only ever walks along this line */
+const ROAD={
+ phone:[[.27,.585],[.3,.565],[.32,.53],[.36,.41],[.4,.31],[.44,.265],[.48,.24],[.52,.23],[.56,.257],[.6,.295],[.64,.345],[.68,.42],[.72,.465],[.76,.515],[.8,.545],[.84,.575],[.88,.585],[.92,.605],[1,.63]],
+ wide:[[.22,.47],[.26,.5],[.3,.56],[.34,.61],[.38,.628],[.42,.62],[.46,.595],[.48,.575],[.52,.505],[.56,.45],[.6,.415],[.64,.396],[.68,.382],[.72,.372],[.76,.376],[.8,.392],[.84,.412],[.88,.438],[.92,.462],[1,.51]]};
+const roadAt=(R,v)=>{let i=0;while(i<R.length-2&&R[i+1][0]<v)i++;const p=R[Math.max(0,i-1)][1],a=R[i],b=R[i+1],n=R[Math.min(R.length-1,i+2)][1],t=clamp((v-a[0])/(b[0]-a[0]));
+  return .5*(2*a[1]+(b[1]-p)*t+(2*p-5*a[1]+4*b[1]-n)*t*t+(3*a[1]-p-3*b[1]+n)*t*t*t)};
+/* THE SCENES. The couple: ['couple', start, end, size at the end]: start and end are places on the ROAD (or [x,y] on the screen, for the book).
+   Everything else: x,y = where the foot of a thing stands (share of the screen), w = width, near = distance from the camera (1 = the couple).
    phone widths are shares of the screen width; wide widths are shares of the screen height.
    cam = [sideways, up/down, zoom] from the start to the end of the scene */
 const S=DREAM.signs, scenes=[
  {cam:[[0,0,1],[0,-.01,1.07]],
-  phone:[['palm',.12,.63,.34,.6],['bush',.93,.67,.42,.7],['bush',.04,.71,.42,.75],['book',.5,.99,1.12],['couple',.49,.83,.66],['branch',.76,0,.6,1.25]],
-  wide:[['palm',.13,.7,.42,.6],['palm',.9,.66,.32,.6],['bush',.25,.74,.36,.7],['bush',.77,.74,.36,.7],['book',.5,1.02,.88],['couple',.495,.86,.48],['bush',.01,1.08,.7,1.3],['bush',1,1.1,.7,1.3],['branch',.8,0,.6,1.25]]},
- {zoom:1.3,cam:[[.02,0,1],[-.02,0,1.08]],
-  phone:[['palm',.95,.72,.6,.7],['couple',.5,1.07,1],['bush',.02,1.06,.66,1.3],['bush',1.03,1.09,.62,1.35]],
-  wide:[['palm',.87,.88,.6,.7],['bush',.2,.82,.5,.7],['couple',.5,1.42,1],['bush',.1,1.12,.8,1.3],['bush',.93,1.14,.8,1.35]]},
+  phone:[['palm',.12,.63,.34,.6],['bush',.93,.67,.42,.7],['bush',.04,.71,.42,.75],['book',.5,.99,1.12],['couple',[.5,.785],[.49,.84],.66],['branch',.76,0,.6,1.25]],
+  wide:[['palm',.13,.7,.42,.6],['palm',.93,.63,.32,.6],['bush',.25,.74,.36,.7],['book',.5,1.02,.88],['couple',[.5,.8],[.495,.88],.48],['bush',.01,1.08,.7,1.3],['bush',1,1.1,.7,1.3],['branch',.8,0,.6,1.25]]},
+ {zoom:1.3,zoomWide:1.7,cam:[[.02,0,1],[-.02,0,1.08]],
+  phone:[['palm',.95,.72,.6,.7],['couple',.7,.79,.96],['bush',.02,1.06,.66,1.3],['bush',1.03,1.09,.62,1.35]],
+  wide:[['palm',.87,.88,.6,.7],['bush',.2,.82,.5,.7],['couple',.77,.835,1],['bush',.1,1.12,.8,1.3],['bush',.93,1.14,.8,1.35]]},
  {flip:1,cam:[[-.02,0,1.06],[.02,0,1]],
-  phone:[['palm',.1,.7,.5,.7],['sign',.8,.79,.36,.8,S[0]],['couple',.45,.87,.52],['bush',.98,.95,.56,1.2],['bush',-.02,1.05,.7,1.4]],
-  wide:[['palm',.08,.84,.5,.7],['bush',.3,.76,.32,.7],['sign',.7,.86,.32,.8,S[0]],['couple',.44,.95,.55],['bush',.94,1.02,.66,1.2],['bush',.03,1.08,.8,1.4]]},
+  phone:[['palm',.1,.7,.5,.7],['sign',.15,.92,.31,.8,S[0]],['couple',.52,.77,.54],['bush',.98,.95,.56,1.2],['bush',-.02,1.05,.7,1.4]],
+  wide:[['palm',.08,.84,.5,.7],['sign',.7,.86,.32,.8,S[0]],['couple',.5,.74,.47],['bush',.94,1.02,.66,1.2],['bush',.03,1.08,.8,1.4]]},
  {cam:[[.03,.01,1],[-.03,-.01,1.06]],
-  phone:[['palm',.93,.66,.42,.65],['sign',.27,.9,.46,1,S[1]],['bush',.02,1,.66,1.25],['palm',1.02,1.05,.95,1.35]],
-  wide:[['palm',.78,.72,.4,.65],['bush',.62,.7,.26,.6],['sign',.27,.93,.37,1,S[1]],['bush',.06,1.05,.7,1.25],['palm',.95,1.12,.84,1.35]]},
+  phone:[['palm',.93,.66,.42,.65],['sign',.22,.83,.42,1,S[1]],['bush',.02,1,.66,1.25],['palm',1.02,1.05,.95,1.35]],
+  wide:[['palm',.89,.62,.36,.6],['sign',.27,.93,.37,1,S[1]],['bush',.06,1.05,.7,1.25],['palm',.95,1.12,.84,1.35]]},
  {cam:[[0,.01,1.08],[0,0,1]],
-  phone:[['bush',.1,.76,.56,.8],['bush',.92,.76,.56,.8],['couple',.5,.95,.78],['branch',.76,0,.56,1.25],['branchL',.24,0,.56,1.25]],
-  wide:[['bush',.27,.82,.5,.8],['bush',.74,.82,.5,.8],['bush',.03,.86,.6,.9],['bush',.97,.86,.6,.9],['couple',.5,.99,.6],['bush',-.01,1.12,.8,1.3],['bush',1.02,1.12,.8,1.3],['branch',.8,0,.46,1.25],['branchL',.2,0,.46,1.25]]},
+  phone:[['bush',.06,.7,.5,.8],['bush',1,.66,.5,.8],['couple',.6,.83,.68],['branch',.76,0,.56,1.25],['branchL',.24,0,.56,1.25]],
+  wide:[['bush',.2,.8,.5,.8],['bush',.03,.86,.6,.9],['bush',.97,.66,.46,.8],['couple',.54,.755,.53],['bush',-.01,1.12,.8,1.3],['bush',1.02,1.12,.8,1.3],['branch',.8,0,.46,1.25],['branchL',.2,0,.46,1.25]]},
  {cam:[[0,0,1.06],[0,0,1]],
-  phone:[['bush',.96,.68,.46,.7],['bush',.03,.68,.46,.7],['couple',.49,.68,.48],['book',.5,.99,1.12,1,1],['branch',.78,0,.52,1.25]],
-  wide:[['palm',.9,.7,.4,.6],['bush',.2,.76,.42,.7],['bush',.8,.76,.42,.7],['couple',.495,.63,.35],['book',.5,1.02,.8,1,1],['bush',.02,1.08,.7,1.3],['bush',.99,1.1,.7,1.3],['branch',.8,0,.6,1.25]]}];
+  phone:[['bush',.96,.68,.46,.7],['bush',.03,.68,.46,.7],['couple',.37,.44,.46],['book',.5,.99,1.12,1,1],['branch',.78,0,.52,1.25]],
+  wide:[['palm',.93,.63,.36,.6],['bush',.2,.76,.42,.7],['couple',.26,.33,.34],['book',.5,1.02,.8,1,1],['bush',.02,1.08,.7,1.3],['bush',.99,1.1,.7,1.3],['branch',.8,0,.6,1.25]]}];
 const ratio={palm:1561/998,bush:584/807,sign:1336/708,book:1265/2030,couple:1465/1386,branch:669/862,branchL:669/862};
 
 root.hidden=false; document.body.classList.add('dreaming'); welcome.classList.add('toDream');
@@ -50,7 +57,8 @@ const clothReady=pimg.decode().then(()=>{
    void main(){vec2 p=vec2(v.x*1.12-.06,(v.y*${(ratio.couple+.12).toFixed(4)}-.06)/${ratio.couple.toFixed(4)});
    float veil=smoothstep(.27,-.02,p.x)*smoothstep(.72,.5,p.y);
    float hem=smoothstep(.62,.97,p.y)*smoothstep(.56,.3,p.x);
-   vec2 q=p+veil*vec2(.014*sin(t*.8+p.y*7.),.024*sin(t*.62+p.x*9.))+hem*vec2(.006*sin(t*.55+p.y*9.),0.);
+   float leg=smoothstep(.52,.95,p.y)*smoothstep(.66,.72,p.x);float g=sin(t*3.6128);
+   vec2 q=p+veil*vec2(.014*sin(t*.8+p.y*7.),.024*sin(t*.62+p.x*9.))+hem*vec2(.006*sin(t*.55+p.y*9.)+.007*g*smoothstep(.62,.97,p.y),0.)+leg*vec2(.012*g,.007*g);
    vec4 c=texture2D(s,q);float k=step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);gl_FragColor=c*k;}`));
   g.linkProgram(pr);g.useProgram(pr);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),g.STATIC_DRAW);
@@ -71,9 +79,9 @@ function build(){
     s.el=el('scene',stage); s.planes=[]; s.couple=null;
     const plane=near=>{let p=s.planes.at(-1);if(!p||p.near!==near){p={near,el:el('plane',s.el)};s.planes.push(p)}return p.el};
     s.landEl=el('thing'+(s.flip?' flip':''),plane(.45)); const li=el('in',s.landEl); pic(wide?'land-wide':'land',li); pic('boat',el('boat',li));
-    s.things=(wide?s.wide:s.phone).map(([img,x,y,w,near=1,words])=>{
+    s.things=(wide?s.wide:s.phone).map(([img,x,y,w,near=img==='couple'&&!Array.isArray(x)?.45:1,words])=>{
       const it={img,x,y,w,near,words}, name=img==='branchL'?'branch':img, e=it.el=el('thing'+(img==='branchL'?' flip':''),plane(near)), inn=el('in',e);
-      if(img==='couple'){el('shade',inn);const c=document.createElement('canvas');c.width=cloth.width;c.height=cloth.height;c.setAttribute('role','img');c.setAttribute('aria-label','Rukii and Chuks in their wedding clothes, hand in hand');inn.append(c);couples.push(c);s.couple=c}
+      if(img==='couple'){el('shade',inn);const c=document.createElement('canvas');c.width=cloth.width;c.height=cloth.height;c.setAttribute('role','img');c.setAttribute('aria-label','Rukii and Chuks in their wedding clothes, hand in hand');inn.append(c);couples.push(c);s.couple=c;s.walk=it}
       else{const m=['palm','bush','branch'].includes(name)?el(name==='branch'?'hang':'sway',inn):inn;if(m!==inn)m.style.animationDelay=-Math.random()*13+'s';pic(name,m)}
       if(img==='sign'){it.board=el('board',e);it.board.innerHTML=`<b>${esc(words[0])}</b><i>${esc(words[1])}</i>`}
       if(img==='book'&&words){it.pages=el('pages',e);const b=DREAM.book;it.pages.innerHTML=`<p><span class="script">${esc(b[0])}</span></p><p>${esc(b[1])}<br><i>${esc(b[2])}</i></p>`}
@@ -89,10 +97,15 @@ function build(){
 function size(){
   W=root.clientWidth;H=root.clientHeight; const U=wide?Math.min(H,W*.62):Math.min(W,H*.56);
   for(const s of scenes){
-    const ar=wide?1090/2720:1600/1752, hz=wide?.17:.124, k=s.zoom||1.05;
-    const lw=Math.max(W*(wide?1.14:1.25),H*.62/(1-hz)/ar)*k, lh=lw*ar; Object.assign(s.landEl.style,{width:lw+'px',left:(W-lw)/2+'px',top:H*.45-lh*hz+'px'});
+    const ar=wide?1090/2720:1600/1752, hz=wide?.17:.124, k=(wide&&s.zoomWide)||s.zoom||1.05;
+    const lw=Math.max(W*(wide?1.14:1.25),H*.62/(1-hz)/ar)*k, lh=lw*ar; const m=s.things.find(i=>i.img==='couple'), line=wide?ROAD.wide:ROAD.phone, side=v=>s.flip?1-roadAt(line,v):roadAt(line,v);
+    // slide the painting so the stretch of road they walk sits in the middle of the screen
+    const left=m&&!Array.isArray(m.x)?clamp(W/2-lerp(side(m.x),side(m.y),.62)*lw,W*1.02-lw,-W*.02):(W-lw)/2, top=H*.45-lh*hz;
+    Object.assign(s.landEl.style,{width:lw+'px',left:left+'px',top:top+'px'});
+    if(m){const far=wide?.16:.11, onRoad=!Array.isArray(m.x);m.at=onRoad?k=>{const v=far+1/lerp(1/(m.x-far),1/(m.y-far),k);return[left+side(v)*lw,top+v*lh,(v-far)/(m.y-far)]}:k=>[lerp(m.x[0],m.y[0],k)*W,lerp(m.x[1],m.y[1],k)*H,lerp(.93,1,k)]}
     for(const it of s.things){
-      const w=it.w*U, c=it.img==='couple', b=it.img.startsWith('branch'), ww=c?w*1.12:w, h=c?w*(ratio.couple+.06):w*ratio[it.img];
+      const w=it.w*U, c=it.img==='couple', b=it.img.startsWith('branch'), ww=c?w*1.12:w, h=w*ratio[it.img];
+      if(c){Object.assign(it.el.style,{width:ww+'px',left:0,top:0,transformOrigin:'0 0'});it.fx=ww*.536;it.fy=ww*CR*.917;continue}
       Object.assign(it.el.style,{width:ww+'px',left:(b?(it.img==='branchL'?-w*.08:W-w*.92):it.x*W-ww/2)+'px',top:(b?-H*.03:it.y*H-h)+'px'});
       if(it.board)it.board.style.fontSize=w*.135+'px'; if(it.pages)it.pages.style.fontSize=w*.046+'px';
     }
@@ -110,7 +123,9 @@ function draw(q,t){
     const k=clamp((q-i+HALF)/(1+2*HALF)),[f,g]=s.cam;
     const cx=lerp(f[0],g[0],k)*W*(wide?.7:1), cy=lerp(f[1],g[1],k)*H, z=calm?0:lerp(f[2],g[2],k)-1;
     for(const pl of s.planes)pl.el.style.transform=calm?'none':`translate3d(${cx*pl.near}px,${cy*pl.near}px,0) scale(${1+z*pl.near})`;
-    if(s.couple)blit(s.couple);
+    if(s.couple){blit(s.couple);
+      const m=s.walk,[x,y,z]=m.at(k), step=calm?0:t*Math.PI*1.15, bob=calm?0:Math.abs(Math.sin(step))*m.fy*.007*z, lean=calm?0:Math.sin(step)*.35;
+      m.el.style.transform=`translate(${x}px,${y-bob}px) rotate(${lean}deg) scale(${z}) translate(${-m.fx}px,${-m.fy}px)`}
     const inn=i?soft(clamp((q-i-.06)/.2)):1, out=i<N-1?1-soft(clamp((q-i-.68)/.16)):1; caps[i].style.opacity=inn*out;
   });
   mistEl.style.opacity=veil*.95; mistEl.style.transform=`translateX(${Math.sin(t*.1)*4+(q%1)*6-3}%)`;
