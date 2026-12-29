@@ -120,6 +120,8 @@ const GIFTS = [
 // Set on to false to go straight from the envelope to the site.
 const DREAM = {
   on: true,
+  // how long each scene stays, in seconds (bigger = slower)
+  secondsPerScene: 4.2,
   // [title, line under it], one for each of the six scenes
   scenes: [
     ['Rukii & Chuks', 'A Chapter Called Us'],
