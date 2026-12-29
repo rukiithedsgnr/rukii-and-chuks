@@ -292,7 +292,7 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
         welcome.classList.add('closing');
         document.body.style.overflow = '';
         window.dispatchEvent(new Event('storyopen'));
-        setTimeout(() => { welcome.hidden = true; }, 700);
+        setTimeout(() => { welcome.hidden = true; }, welcome.classList.contains('toDream') ? 1600 : 700);
       }, still ? 1200 : 3300);
     };
   } else if (store.get('songOn') === '1') {
@@ -381,7 +381,8 @@ ${[['Rukii', x.rukii], ['Chuks', x.chuks]].map(([who, txt]) => `<div style="bord
     io.unobserve(e.target);
   }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   const start = () => {
-    if (ink) setTimeout(() => ink.classList.add('go'), 250);
+    // the names start writing only once guests can see them (after the dream)
+    if (ink) new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); setTimeout(() => ink.classList.add('go'), 250); } }, { threshold: 0.6 }).observe(ink);
     document.querySelectorAll('.rv, .typed, .words').forEach((el) => io.observe(el));
     const photos = document.getElementById('notePhotos');
     if (photos) io.observe(photos);

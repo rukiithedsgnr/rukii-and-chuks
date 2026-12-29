@@ -115,3 +115,20 @@ const GIFTS = [
   { name: '[Cookware set]', price: '₦[price]', photo: '', link: '', gifted: false },
   { name: '[Bedding set]', price: '₦[price]', photo: '', link: '', gifted: false }
 ];
+
+// The illustrated dream between the envelope and the site.
+// Set on to false to go straight from the envelope to the site.
+const DREAM = {
+  on: true,
+  // [title, line under it], one for each of the six scenes
+  scenes: [
+    ['Rukii & Chuks', 'A Chapter Called Us'],
+    ['It began on X', 'one conversation, in 2023'],
+    ['Friends became more', 'and the story started writing itself'],
+    ['The distance', 'a love that travelled every kilometre'],
+    ['And now, forever', 'we would love you there with us'],
+    ['Rukii & Chuks', '#AChapterCalledUs']
+  ],
+  signs: [['More than friends', 'October 2024'], ['Port Harcourt', 'to Lagos']],
+  book: ['The next chapter', 'begins in Port Harcourt', 'date to be announced']
+};
