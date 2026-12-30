@@ -4,7 +4,7 @@
 .wcSec::before{content:"";position:absolute;z-index:-1;inset:-40px 0;background:var(--wc) var(--wash,none) center top/1400px auto;pointer-events:none;
  --m:url(paint/edge.webp) 0 0/1100px 44px repeat-x,url(paint/edge-b.webp) 0 100%/1100px 44px repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 86px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}
 .wcRose{--wash:url(paint/wash-rose.webp)}.wcDeep{--wash:url(paint/wash-light.webp)}
-.wcDeep:not(.wcSec){background-image:var(--wash)!important;background-size:1400px auto!important}
+.wcDeep:not(.wcSec),.wcRose:not(.wcSec){background-image:var(--wash)!important;background-size:1400px auto!important}
 .wcArt{position:absolute;pointer-events:none;user-select:none;height:auto;display:block}
 
 /* Opening: the film's last sky carries straight on */
@@ -29,24 +29,39 @@
 
 /* Flowers and little scenes */
 #logoSlot{position:relative}
-#logoSlot::before,#logoSlot::after{content:"";position:absolute;top:0;width:clamp(120px,24vw,350px);aspect-ratio:862/669;background:url(dream/branch.webp) center/100% 100%;pointer-events:none}
-#logoSlot::before{right:0}#logoSlot::after{left:0;transform:scaleX(-1)}
+#logoSlot::before,#logoSlot::after{content:"";position:absolute;top:34px;width:clamp(74px,14vw,200px);aspect-ratio:433/493;background:url(paint/twig.webp) center/contain no-repeat;pointer-events:none}
+#logoSlot::before{left:0}#logoSlot::after{right:0;transform:scaleX(-1)}
 #story .wcBook{width:min(340px,78%);margin-top:28px;display:block}
 #numbers::before{background:#F8DCDD url(dream/sky-wide.webp) center/cover}
 #travel .wcSign{position:relative;width:170px;margin-top:28px}#travel .wcSign img{width:100%;display:block}
 #travel .wcSign p{position:absolute;left:8%;right:8%;top:6.5%;height:29%;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;font:24px/1.05 'Instrument Serif',serif;color:#4A1521}
 #wishes>div{position:relative;z-index:1}
-.wcTR,.wcTL{top:0;width:clamp(96px,19vw,280px)}.wcTR{right:0}.wcTL{left:0;transform:scaleX(-1)}
-#rsvp{padding-bottom:clamp(150px,17vw,250px)!important}#rsvp>div{position:relative;z-index:1}
+/* wcTL grows from the left, wcTR is its mirror */
+.wcTR,.wcTL{top:18px;width:clamp(58px,11vw,160px)}.wcTL{left:0}.wcTR{right:0;transform:scaleX(-1)}
+#rsvp{padding-bottom:clamp(120px,11vw,160px)!important}#rsvp>div{position:relative;z-index:1}
 #rsvp>.wcClip{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-#rsvp .wcB1{left:-6%;bottom:-6%;width:clamp(190px,29%,460px)}#rsvp .wcB2{right:-6%;bottom:-7%;width:clamp(190px,30%,480px)}
+#rsvp .wcB1{left:3%;bottom:-8px;width:clamp(56px,8vw,120px)}#rsvp .wcB2{right:3%;bottom:-8px;width:clamp(56px,8vw,120px);transform:scaleX(-1)}
 
 /* The end: the two of you, still walking */
 #wcEnd{position:relative;overflow:hidden;background:#fff}
 #wcEnd .wcScene{position:relative;width:102%;margin-left:-1%}#wcEnd .wcScene>picture img{width:100%;display:block}
 #wcEnd .wcCouple{position:absolute;width:13.5%;left:41.6%;top:63%;transform:translate(-53%,-96%)}
 
+/* Story, gallery and registry pages */
+.wcHero{position:relative;overflow:hidden;background:#F8DCDD url(dream/sky-wide.webp) center top/cover;padding-bottom:clamp(150px,17vw,300px)}
+.wcHero>header,.wcHero>.wcIn{position:relative;z-index:1}
+.wcHero .wcLand{position:absolute;left:-1%;width:102%;bottom:0;height:clamp(140px,17.5vw,310px);overflow:hidden}.wcHero .wcLand picture img{width:100%;display:block}
+.wcHero.wcShort{padding-bottom:34px}
+.wcHero.wcShort+main{margin-top:0}
+.wcTitle{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,64px) 32px 0}
+.wcHill{position:relative;z-index:2;margin-top:-34px;height:60px;background:#fff;-webkit-mask:url(paint/edge.webp) 0 0/1100px 44px repeat-x,linear-gradient(#000,#000) 0 43px/100% 100% no-repeat;mask:url(paint/edge.webp) 0 0/1100px 44px repeat-x,linear-gradient(#000,#000) 0 43px/100% 100% no-repeat}
+.wcStalk{display:block;width:62px;height:auto;margin:0 auto 20px}
+#thanksNote.wcCard{padding:40px 48px!important}#cash.wcCard{padding:56px!important}
+
 @media(max-width:700px){
+ #wishes>.wcArt{width:46px;top:2px}
+ .wcHero{background-image:url(dream/sky.webp);padding-bottom:64vw}.wcHero .wcLand{height:62vw;left:-8%;width:116%}
+ .wcTitle{padding:28px 20px 0}#thanksNote.wcCard{padding:34px 30px!important}#cash.wcCard{padding:42px 32px!important}
  .wcSec::before{inset:-26px 0;--m:url(paint/edge.webp) 0 0/760px 30px repeat-x,url(paint/edge-b.webp) 0 100%/760px 30px repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 58px) no-repeat}
  #top{padding-bottom:91vw!important;background-image:url(dream/sky.webp)!important}
  #top>.wcIn{padding:28px 32px 0}
