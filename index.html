@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Pinyon+Script&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="dream.css">
+<link rel="stylesheet" href="watercolour.css">
 <script>try{if(sessionStorage.getItem('turn'))document.documentElement.classList.add('turning')}catch(e){}</script>
 
 </head>
@@ -29,6 +30,9 @@
 
 <div id="dream" aria-label="Our story, illustrated" hidden></div>
 
+
+
+<section id="top" style="background: #F6D6D6; padding: 120px 32px 112px; text-align: center">
 <header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center">
 <a href="#top" aria-label="Rukii and Chuks — home" style="display: inline-flex; align-items: center; text-decoration: none"><img src="mono.svg" alt="" style="height: 60px; width: auto; display: block"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">
@@ -41,9 +45,8 @@
 <a href="#rsvp" style="text-decoration: none; padding: 10px 20px; background: #6E1F2E; color: #FFFFFF">RSVP</a>
 </nav>
 </header>
-
-<section id="top" style="background: #F6D6D6; padding: 120px 32px 112px; text-align: center">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div class="wcLand" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="dream/land.webp"><img src="dream/land-wide.webp" alt=""></picture><img class="wcArt wcB1" src="dream/bush.webp" alt=""><img class="wcArt wcB2" src="dream/bush.webp" alt=""></div>
+<div class="wcIn"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A3A48">Together with our families, we present</p>
 <h1 style="margin: 0; padding: 0 0.12em; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(40px, 12vw, 200px); line-height: 1.25; white-space: nowrap; color: #4A1521" data-fit>Rukii &amp; Chuks</h1>
 <p class="fullNames" style="margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; font-size: clamp(11px, 1.3vw, 14px); letter-spacing: 0.24em; text-transform: uppercase; color: #7A2C3A"><span>Oghenerukevwe</span><span style="font-family: 'Pinyon Script', cursive; font-size: 2em; line-height: 1; letter-spacing: 0; text-transform: none; color: #9C2F45">&amp;</span><span>Chukwudi</span></p>
@@ -55,9 +58,10 @@
 <a href="#rsvp" style="text-decoration: none; border: 1px solid #6E1F2E; color: #6E1F2E; padding: 16px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">RSVP</a>
 </div>
 </div>
+</div>
 </section>
 
-<div aria-hidden="true" style="background: #4A1521; color: #FFFFFF; overflow: hidden; padding: 18px 0; font-family: 'Instrument Serif', serif; font-size: 30px; font-style: italic; white-space: nowrap">
+<div class="wcRibbon wcDeep" aria-hidden="true" style="background: #4A1521; color: #FFFFFF; overflow: hidden; padding: 18px 0; font-family: 'Instrument Serif', serif; font-size: 30px; font-style: italic; white-space: nowrap">
 <div class="tick">
 <span style="padding-right: 48px">Rukii &amp; Chuks ✦ [Date in words] ✦ Port Harcourt ✦ #AChapterCalledUs</span>
 <span style="padding-right: 48px">Rukii &amp; Chuks ✦ [Date in words] ✦ Port Harcourt ✦ #AChapterCalledUs</span>
@@ -66,7 +70,7 @@
 </div>
 </div>
 
-<section class="cdSection" style="background: #6E1F2E; color: #FFFFFF; padding: 40px 32px; text-align: center">
+<section class="cdSection wcDeep" style="background: #6E1F2E; color: #FFFFFF; padding: 40px 32px; text-align: center">
 <div style="max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 56px">
 <figure style="margin: 0; flex: 0 1 260px; display: flex; flex-direction: column; align-items: center; gap: 6px">
 <div id="bloomTree" style="width: min(240px, 62vw)"></div>
@@ -83,7 +87,7 @@
 </div>
 </section>
 
-<section id="welcomeNote" aria-label="A note from Rukii and Chuks" style="background: #FBE8E6; padding: 104px 32px">
+<section id="welcomeNote" class="wcSec wcRose" aria-label="A note from Rukii and Chuks" style="--wc: #FBE8E6; background: #FBE8E6; padding: 104px 32px">
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div id="notePhotos" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 0"></div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; text-align: center; align-items: center">
@@ -107,11 +111,12 @@
 </ol>
 </section>
 
-<section id="story" style="background: #FBE8E6; padding: 112px 32px">
+<section id="story" class="wcSec wcRose" style="--wc: #FBE8E6; background: #FBE8E6; padding: 112px 32px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 320px; min-width: 0">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #8A3A48">Prologue</p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1; color: #4A1521">Once upon a <span style="font-style: italic">time</span></h2>
+<img class="wcBook" src="dream/book.webp" alt="" loading="lazy">
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.35; color: #4A1521"><span style="float: left; font-size: 104px; line-height: 0.78; padding: 6px 14px 0 0">I</span>t began on X, on Rukii's 22nd birthday in 2023 — a conversation that became a friendship. In October 2024, friends became more. In 2025 we finally met in person, and the story has been writing itself ever since.</p>
@@ -126,20 +131,20 @@
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1; color: #4A1521">Three ceremonies, <span style="font-style: italic">one story</span></h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
-<article style="flex: 1 1 320px; min-width: 0; background: #F6D6D6; padding: 36px; display: flex; flex-direction: column; gap: 12px">
+<article class="wcCard" style="flex: 1 1 320px; min-width: 0; background: #F6D6D6; padding: 36px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A3A48">I · Private · Family only</p>
 <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #4A1521">The Traditional Marriage</h3>
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px; color: #6E1F2E">[Date]</p>
 <p style="margin: 0; font-size: 15px; color: #5E3038">An intimate, private ceremony with our families.</p>
 </article>
-<article style="flex: 1 1 320px; min-width: 0; background: #FCEEEE; padding: 36px; display: flex; flex-direction: column; gap: 12px">
+<article class="wcCard" style="flex: 1 1 320px; min-width: 0; background: #FCEEEE; padding: 36px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7A2C3A">II · Private</p>
 <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #4A1521">The Court Wedding</h3>
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px; color: #6E1F2E">[Date]</p>
 <p style="margin: 0; font-size: 15px; color: #5E3038">A quiet, private signing — just us and our closest.</p>
 </article>
 </div>
-<article style="background: #6E1F2E; color: #FFFFFF; padding: 56px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<article class="wcCard" style="background: #6E1F2E; color: #FFFFFF; padding: 56px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
 <div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF">III · The Main Event · You're invited</p>
 <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 5vw, 64px); line-height: 1">The Wedding <span style="font-style: italic">— Church &amp; Reception</span></h3>
@@ -153,7 +158,7 @@
 </article>
 </section>
 
-<section id="gallery" style="background: #6E1F2E; color: #FFFFFF; padding: 112px 32px">
+<section id="gallery" class="wcSec wcDeep" style="--wc: #6E1F2E; background: #6E1F2E; color: #FFFFFF; padding: 112px 32px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end">
 <div>
@@ -180,7 +185,7 @@
 </div>
 </section>
 
-<section id="numbers" style="background: #F6D6D6; padding: 112px 32px">
+<section id="numbers" class="wcSec " style="--wc: #FADFDD; background: #F6D6D6; padding: 112px 32px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="text-align: center">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #7A2C3A">Chapter IV · The Distance</p>
@@ -198,19 +203,20 @@
 <p style="margin: 20px 0 0; color: #5E3038">Our colours are burgundy and blush pink, with touches of white. [Add how guests can order aso-ebi.]</p>
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; background: #6E1F2E"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Burgundy</p><p style="margin: 0; font-size: 13px; color: #5E3038">Our signature</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; background: #F6D6D6"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Blush Pink</p><p style="margin: 0; font-size: 13px; color: #5E3038">Soft and romantic</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; background: #FFFFFF; border: 1px solid #F0D2D4"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">White</p><p style="margin: 0; font-size: 13px; color: #5E3038">Clean and bright</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 180px; background: #4A1521"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Deep Burgundy</p><p style="margin: 0; font-size: 13px; color: #5E3038">For depth</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="wcBlot" style="height: 180px; background: #6E1F2E"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Burgundy</p><p style="margin: 0; font-size: 13px; color: #5E3038">Our signature</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="wcBlot wcBlotPink" style="height: 180px; background: #F6D6D6"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Blush Pink</p><p style="margin: 0; font-size: 13px; color: #5E3038">Soft and romantic</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="wcBlotWrap"><div class="wcBlot wcBlotWhite" style="height: 180px; background: #FFFFFF; border: 1px solid #F0D2D4"></div></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">White</p><p style="margin: 0; font-size: 13px; color: #5E3038">Clean and bright</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="wcBlot wcBlotTurn" style="height: 180px; background: #4A1521"></div><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 24px">Deep Burgundy</p><p style="margin: 0; font-size: 13px; color: #5E3038">For depth</p></div>
 </div>
 </section>
 
-<section id="travel" style="background: #FCEEEE; padding: 112px 32px">
+<section id="travel" class="wcSec wcRose" style="--wc: #FCEEEE; background: #FCEEEE; padding: 112px 32px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 320px; min-width: 0">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #7A2C3A">Chapter VI · The Journey</p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1; color: #4A1521">Getting <span style="font-style: italic">here</span></h2>
 <p style="margin: 20px 0 0; color: #5E3038">Venue details will be added once confirmed.</p>
+<div class="wcSign"><img src="dream/sign.webp" alt="" loading="lazy"><p><span>This way to</span><i>Port Harcourt</i></p></div>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px">
 <div><h3 style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px">Flying in</h3><p style="margin: 0; font-size: 15px; color: #5E3038">[Nearest airport] — about [time] to the venue.</p></div>
@@ -236,15 +242,16 @@
 <div id="songDone" hidden style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 28px; font-style: italic; color: #4A1521">Added to the list — see you on the dance floor.</p><button id="songAgain" type="button" style="background: transparent; color: #6E1F2E; border: 1px solid #6E1F2E; padding: 12px 22px; min-height: 44px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Request another song</button></div>
 <p id="songError" hidden role="alert" style="margin: 0; font-size: 14px; color: #9C2F45"></p>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; background: #6E1F2E; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<div class="wcCard wcDeep" style="flex: 1 1 400px; min-width: 0; background: #6E1F2E; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF">Share the moments</p>
-<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 44px; color: #FFFFFF; overflow-wrap: anywhere">#AChapterCalledUs</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 7vw, 44px); color: #FFFFFF; overflow-wrap: anywhere">#AChapterCalledUs</p>
 <p style="margin: 0; font-size: 15px; color: #F3D9D3">Tag every photo and video on Instagram and TikTok, so our story is told through your eyes too.</p>
 <a id="albumLink" hidden href="#" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; background: #FCEEEE; color: #4A1521; padding: 14px 24px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">Add your photos to our album →</a>
 </div>
 </section>
 
-<section id="wishes" style="background: #F6D6D6; padding: 112px 32px">
+<section id="wishes" class="wcSec wcRose" style="--wc: #F6D6D6; background: #F6D6D6; padding: 112px 32px">
+<img class="wcArt wcTL" src="dream/branch.webp" alt="" loading="lazy"><img class="wcArt wcTR" src="dream/branch.webp" alt="" loading="lazy">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="text-align: center">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #7A2C3A">Chapter VIII · Notes in the Margins</p>
@@ -268,18 +275,19 @@
 <p style="margin: 0; flex: 1 1 360px; max-width: 460px; color: #5E3038">Our story continues in our first home together. Your presence is the greatest gift; if you'd like to bless us further, here's what will help us write the next chapter.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="registry.html" style="flex: 1 1 320px; min-width: 0; text-decoration: none; background: #6E1F2E; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 10px">
+<a class="wcCard" href="registry.html" style="flex: 1 1 320px; min-width: 0; text-decoration: none; background: #6E1F2E; color: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">Open the registry</span>
 <span style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1.05">Gifts for our first home →</span>
 </a>
-<a href="registry.html#cash" style="flex: 1 1 320px; min-width: 0; text-decoration: none; background: #FCEEEE; color: #4A1521; padding: 40px; display: flex; flex-direction: column; gap: 10px">
+<a class="wcCard" href="registry.html#cash" style="flex: 1 1 320px; min-width: 0; text-decoration: none; background: #FCEEEE; color: #4A1521; padding: 40px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">Prefer to send cash?</span>
 <span style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1.05">Our home fund →</span>
 </a>
 </div>
 </section>
 
-<section id="rsvp" style="background: #6E1F2E; color: #FFFFFF; padding: 112px 32px">
+<section id="rsvp" class="wcSec wcDeep" style="--wc: #6E1F2E; background: #6E1F2E; color: #FFFFFF; padding: 112px 32px">
+<div class="wcClip" aria-hidden="true"><img class="wcArt wcB1" src="dream/bush.webp" alt="" loading="lazy"><img class="wcArt wcB2" src="dream/bush.webp" alt="" loading="lazy"></div>
 <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <div style="text-align: center">
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #FFFFFF">Epilogue · RSVP</p>
@@ -308,7 +316,7 @@
 </div>
 </section>
 
-<div aria-hidden="true" style="background: #4A1521; color: #FFFFFF; overflow: hidden; padding: 18px 0; font-family: 'Instrument Serif', serif; font-size: 30px; font-style: italic; white-space: nowrap">
+<div class="wcRibbon wcDeep" aria-hidden="true" style="background: #4A1521; color: #FFFFFF; overflow: hidden; padding: 18px 0; font-family: 'Instrument Serif', serif; font-size: 30px; font-style: italic; white-space: nowrap">
 <div class="tick">
 <span style="padding-right: 48px">Rukii &amp; Chuks ✦ [Date in words] ✦ Port Harcourt ✦ #AChapterCalledUs</span>
 <span style="padding-right: 48px">Rukii &amp; Chuks ✦ [Date in words] ✦ Port Harcourt ✦ #AChapterCalledUs</span>
@@ -324,6 +332,7 @@
 <div aria-label="#AChapterCalledUs" style="background: #FFFFFF; padding: clamp(8px, 2vw, 32px) 0 0; overflow: hidden">
 <p data-fit="edge" style="margin: 0; padding-bottom: 0.02em; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(40px, 13vw, 400px); line-height: 1.12; letter-spacing: -0.015em; white-space: nowrap; text-align: center; color: #4A1521">#AChapterCalledUs</p>
 </div>
+<div id="wcEnd" aria-hidden="true"><div class="wcScene"><picture><source media="(max-width:700px)" srcset="dream/land.webp"><img src="dream/land-wide.webp" alt="" loading="lazy"></picture><img class="wcCouple" src="dream/couple.webp" alt="" loading="lazy"></div></div>
 
 </div>
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">

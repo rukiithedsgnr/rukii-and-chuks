@@ -1,0 +1,65 @@
+/* The watercolour layer on the main site. */
+/* Each coloured section is one painted wash with a brushed top and bottom that runs into its neighbours */
+.wcSec{position:relative;z-index:1;background:none!important}
+.wcSec::before{content:"";position:absolute;z-index:-1;inset:-40px 0;background:var(--wc) var(--wash,none) center top/1400px auto;pointer-events:none;
+ --m:url(paint/edge.webp) 0 0/1100px 44px repeat-x,url(paint/edge-b.webp) 0 100%/1100px 44px repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 86px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.wcRose{--wash:url(paint/wash-rose.webp)}.wcDeep{--wash:url(paint/wash-light.webp)}
+.wcDeep:not(.wcSec){background-image:var(--wash)!important;background-size:1400px auto!important}
+.wcArt{position:absolute;pointer-events:none;user-select:none;height:auto;display:block}
+
+/* Opening: the film's last sky carries straight on */
+#top{position:relative;padding:0 0 clamp(210px,29.5vw,500px)!important;background:#F8DCDD url(dream/sky-wide.webp) center top/cover!important;overflow:hidden}
+#top header{text-align:left;position:relative;z-index:2}
+#top>.wcIn{position:relative;z-index:1;padding:clamp(12px,2.2vw,44px) 32px 0}
+#top .wcLand{position:absolute;left:-1%;width:102%;bottom:0;height:clamp(230px,31vw,540px);overflow:hidden}
+#top .wcLand picture img{width:100%;display:block}
+#top .wcB1{left:-7%;bottom:-7%;width:27%}#top .wcB2{right:-8%;bottom:-9%;width:29%}
+#dream .dVeil{background:#FBE3E4}#dream.leaving .dVeil{opacity:.45}
+
+/* Ribbons of paint for the two moving lines */
+.wcRibbon{position:relative;z-index:3;margin:-20px 0;padding:32px 0!important;-webkit-mask:url(paint/ribbon.webp) center/100% 100%;mask:url(paint/ribbon.webp) center/100% 100%}
+.cdSection{padding-top:64px!important;padding-bottom:64px!important}
+
+/* Painted cards and swatches */
+.wcCard{-webkit-mask:url(paint/card.webp) center/100% 100%;mask:url(paint/card.webp) center/100% 100%}
+.wcCard:focus-visible{outline:2px solid currentColor;outline-offset:-16px}
+.wcBlot{border:0!important;background-image:url(paint/wash-light.webp)!important;-webkit-mask:url(paint/blot.webp) center/100% 100%;mask:url(paint/blot.webp) center/100% 100%}
+.wcBlotWrap .wcBlot{transform:scaleX(-1)}.wcBlotPink{transform:rotate(180deg)}.wcBlotPink{background-image:url(paint/wash-rose.webp)!important}
+.wcBlotWhite{background-image:none!important}.wcBlotWrap{filter:drop-shadow(0 0 1.5px #d79aa3)}
+
+/* Flowers and little scenes */
+#logoSlot{position:relative}
+#logoSlot::before,#logoSlot::after{content:"";position:absolute;top:0;width:clamp(120px,24vw,350px);aspect-ratio:862/669;background:url(dream/branch.webp) center/100% 100%;pointer-events:none}
+#logoSlot::before{right:0}#logoSlot::after{left:0;transform:scaleX(-1)}
+#story .wcBook{width:min(340px,78%);margin-top:28px;display:block}
+#numbers::before{background:#F8DCDD url(dream/sky-wide.webp) center/cover}
+#travel .wcSign{position:relative;width:170px;margin-top:28px}#travel .wcSign img{width:100%;display:block}
+#travel .wcSign p{position:absolute;left:8%;right:8%;top:6.5%;height:29%;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;font:24px/1.05 'Instrument Serif',serif;color:#4A1521}
+#wishes>div{position:relative;z-index:1}
+.wcTR,.wcTL{top:0;width:clamp(96px,19vw,280px)}.wcTR{right:0}.wcTL{left:0;transform:scaleX(-1)}
+#rsvp{padding-bottom:clamp(150px,17vw,250px)!important}#rsvp>div{position:relative;z-index:1}
+#rsvp>.wcClip{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#rsvp .wcB1{left:-6%;bottom:-6%;width:clamp(190px,29%,460px)}#rsvp .wcB2{right:-6%;bottom:-7%;width:clamp(190px,30%,480px)}
+
+/* The end: the two of you, still walking */
+#wcEnd{position:relative;overflow:hidden;background:#fff}
+#wcEnd .wcScene{position:relative;width:102%;margin-left:-1%}#wcEnd .wcScene>picture img{width:100%;display:block}
+#wcEnd .wcCouple{position:absolute;width:13.5%;left:41.6%;top:63%;transform:translate(-53%,-96%)}
+
+@media(max-width:700px){
+ .wcSec::before{inset:-26px 0;--m:url(paint/edge.webp) 0 0/760px 30px repeat-x,url(paint/edge-b.webp) 0 100%/760px 30px repeat-x,linear-gradient(#000,#000) 0 50%/100% calc(100% - 58px) no-repeat}
+ #top{padding-bottom:91vw!important;background-image:url(dream/sky.webp)!important}
+ #top>.wcIn{padding:28px 32px 0}
+ #top .wcLand{height:92vw;left:-8%;width:116%}
+ #top .wcB1{width:52%;left:-20%;bottom:-3%}#top .wcB2{width:54%;right:-22%;bottom:-4%}
+ #numbers::before{background-image:url(dream/sky.webp)}
+ #wcEnd .wcScene{width:124%;margin-left:-10%}
+ #wcEnd .wcCouple{width:30%;left:38.5%;top:66%}
+ #travel .wcSign{width:130px}#travel .wcSign p{font-size:18px}
+ .wcRibbon{margin:-14px 0}
+}
+@media print{.wcArt,#wcEnd{display:none}}
+.wcBlotTurn{transform:rotate(90deg)}@media(max-width:900px){.wcBlotTurn{transform:scaleY(-1)}}
+/* the film's words leave before the site's words arrive */
+#dream.leaving .cap,#dream.leaving .pages,#dream.leaving .dStage canvas{transition:opacity .9s ease}
+#dream.leaving .cap,#dream.leaving .pages{opacity:0!important}
