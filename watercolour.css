@@ -7,6 +7,22 @@
 .wcDeep:not(.wcSec),.wcRose:not(.wcSec){background-image:var(--wash)!important;background-size:1400px auto!important}
 .wcArt{position:absolute;pointer-events:none;user-select:none;height:auto;display:block}
 
+/* The envelope, painted like the storybook. Each piece is a picture with its own brushed edge; the movement is unchanged */
+#welcome{background:#F8DCDD url(dream/sky-wide.webp) center/cover}
+.env{filter:drop-shadow(0 16px 22px rgba(74,21,33,.26))}
+.env .envBack,.env .envFront,.env .envFold,.env .envFlap,.env .envLetter{background:none center/100% 100% no-repeat;clip-path:none;border-radius:0;box-shadow:none}
+.env .envBack,.env .envFront,.env .envFold{inset:-2.63% -1.67%}
+.env .envBack{background-image:url(paint/env-back.webp)}
+.env .envFront{background-image:url(paint/env-front.webp)}
+.env .envFold{background-image:url(paint/env-fold.webp)}
+.env .envFlap{left:-1.67%;right:-1.67%;top:-2.63%;height:62.26%;background-image:url(paint/env-flap.webp);transform-origin:50% 4.3%}
+.env .envLetter{left:5%;right:5%;top:3%;height:93%;background-image:url(paint/env-letter.webp);padding-top:11%}
+.env .envLetter span{font-size:clamp(17px,3.6vw,27px)}
+.env .envSeal{width:clamp(74px,18vw,100px);height:clamp(74px,18vw,100px);background:url(paint/env-seal.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 5px rgba(40,10,16,.42))}
+.env .envSeal img{height:50%}
+.env .envSeal:focus-visible{outline:none;filter:drop-shadow(0 3px 5px rgba(40,10,16,.42)) drop-shadow(0 0 7px rgba(255,226,230,.75))}
+.envInvite{transition:opacity .35s ease}.envStage:has(.env.open) .envInvite{opacity:0}
+
 /* Opening: the film's last sky carries straight on */
 #top{position:relative;padding:0 0 clamp(210px,29.5vw,500px)!important;background:#F8DCDD url(dream/sky-wide.webp) center top/cover!important;overflow:hidden}
 #top header{text-align:left;position:relative;z-index:2}
@@ -59,6 +75,7 @@
 #thanksNote.wcCard{padding:40px 48px!important}#cash.wcCard{padding:56px!important}
 
 @media(max-width:700px){
+ #welcome{background-image:url(dream/sky.webp)}
  #wishes>.wcArt{width:46px;top:2px}
  .wcHero{background-image:url(dream/sky.webp);padding-bottom:64vw}.wcHero .wcLand{height:62vw;left:-8%;width:116%}
  .wcTitle{padding:28px 20px 0}#thanksNote.wcCard{padding:34px 30px!important}#cash.wcCard{padding:42px 32px!important}
@@ -78,3 +95,4 @@
 /* the film's words leave before the site's words arrive */
 #dream.leaving .cap,#dream.leaving .pages,#dream.leaving .dStage canvas{transition:opacity .9s ease}
 #dream.leaving .cap,#dream.leaving .pages{opacity:0!important}
+.env.open .envFlap{transform:translateY(3%) rotateX(180deg)}
