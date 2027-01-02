@@ -77,11 +77,13 @@ const NUMBERS = [
 ];
 
 // Photos — [caption, file]. Put photos in the "photos" folder, e.g. ['Where it began', 'photos/01.jpg'].
-// The first 4 also appear on the home page.
+// The first 6 also appear on the home page.
+// Optional third item: which part to keep when the tile crops it, e.g. '50% 12%' keeps the top.
 // A video works too: give its .mp4 path (a poster image with the same name + '-poster.jpg' is used as its cover).
 const GALLERY = [
   ['Just us', 'photos/just-us.jpg'], ['Two Blessings, one story', 'photos/two-blessings.jpg'],
   ['The proposal — under the blossoms', 'photos/the-proposal.jpg'], ['The moment he asked', 'videos/the-proposal.mp4'],
+  ['Our Introduction', 'photos/our-introduction.jpg', '50% 60%'], ['Movie date', 'videos/movie-date.mp4', '50% 19%'],
   ['Sunday best', 'photos/sunday-best.jpg'], ['Lunch dates & lazy smiles', 'photos/lunch-date.jpg'],
   ['Road trips, side by side', 'photos/road-trips.jpg'], ['Held together by grace', 'photos/held-by-grace.jpg'],
   ['[Where it began]', ''], ['[The yes]', ''], ['[Forever starts here]', '']

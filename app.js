@@ -127,17 +127,18 @@ if ($('numbersList')) {
 <p style="margin:0;font-size:15px;line-height:1.5;color:#5E3038">${esc(label)}</p></div>`).join('');
 }
 
-// Gallery (home shows the first 4; gallery.html shows all)
+// Gallery (home shows the first 6; gallery.html shows all)
 if ($('galleryList')) {
   const limit = Number($('galleryList').dataset.limit) || GALLERY.length;
   const tiles = ['#8A3A48', '#7A2C3A', '#9A4A58'];
-  $('galleryList').innerHTML = GALLERY.slice(0, limit).map(([cap, src], i) => {
+  $('galleryList').innerHTML = GALLERY.slice(0, limit).map(([cap, src, keep], i) => {
+    const pos = keep ? `object-position:${esc(keep)};` : '';
     const isVid = /\.(mp4|webm|mov)$/i.test(src || '');
     const poster = isVid ? src.replace(/\.[^.]+$/, '-poster.jpg') : '';
     const inner = src && isVid
-      ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" data-video="1" aria-label="Play video: ${esc(cap)}" style="all:unset;cursor:pointer;width:100%;height:100%;display:block;position:relative"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="playBadge" aria-hidden="true"></span></button>`
+      ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" data-video="1" aria-label="Play video: ${esc(cap)}" style="all:unset;cursor:pointer;width:100%;height:100%;display:block;position:relative"><video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;${pos}display:block"></video><span class="playBadge" aria-hidden="true"></span></button>`
       : src
-      ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" aria-label="Open photo: ${esc(cap)}" style="all:unset;cursor:zoom-in;width:100%;height:100%;display:block"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>`
+      ? `<button type="button" data-src="${esc(src)}" data-cap="${esc(cap)}" aria-label="Open photo: ${esc(cap)}" style="all:unset;cursor:zoom-in;width:100%;height:100%;display:block"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;${pos}display:block"></button>`
       : `<span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#F6D6D6">[Photo]</span>`;
     return `<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
 <div style="aspect-ratio:${i % 3 === 0 ? '3 / 4' : '1'};background:${tiles[i % 3]};display:flex;align-items:center;justify-content:center;overflow:hidden">${inner}</div>
@@ -153,6 +154,7 @@ if ($('galleryList')) {
       if (isVid && vid) {
         vid.src = src; vid.poster = src.replace(/\.[^.]+$/, '-poster.jpg');
         if (window.bgMusic && !window.bgMusic.paused) { musicWas = window.bgMusic.volume; window.bgMusic.volume = 0.08; }
+        vid.onloadedmetadata = () => { vid.loop = vid.duration < 10; }; // short clips repeat
         vid.play().catch(() => {});
       } else { $('lbImg').src = src; $('lbImg').alt = cap; }
       $('lightbox').hidden = false; $('lbClose').focus();

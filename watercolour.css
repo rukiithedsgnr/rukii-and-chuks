@@ -96,3 +96,6 @@
 #dream.leaving .cap,#dream.leaving .pages,#dream.leaving .dStage canvas{transition:opacity .9s ease}
 #dream.leaving .cap,#dream.leaving .pages{opacity:0!important}
 .env.open .envFlap{transform:translateY(3%) rotateX(180deg)}
+
+/* six frames on the home page: three by two on laptops, two by three on phones */
+@media(min-width:901px){.homeFrames{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 24px!important}}
